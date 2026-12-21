@@ -15,9 +15,6 @@ namespace al_utils_app
         private const string URL = "https://graphql.anilist.co";
         private static readonly HttpClient client = new HttpClient();
 
-        public Request()
-        {
-        }
 
         public static async Task<Response> RequestDataAsync(string query, Dictionary<string, object> variables, string testToken=null, bool needAuth=false)
         {
@@ -42,7 +39,9 @@ namespace al_utils_app
                 response = client.PostAsync(URL, new StringContent(jsonString, Encoding.UTF8, "application/json")).GetAwaiter().GetResult(); // bruh whyyy https://stackoverflow.com/a/56944433/19656554
             else
                 response = await client.PostAsync(URL, new StringContent(jsonString, Encoding.UTF8, "application/json"));
-            //Debug.WriteLine(response.Content.ReadAsStringAsync().Result);
+
+            Debug.WriteLine(response.Content.ReadAsStringAsync().Result);
+
             if (!response.IsSuccessStatusCode)
                 return null;
             jsonString = await response.Content.ReadAsStringAsync();

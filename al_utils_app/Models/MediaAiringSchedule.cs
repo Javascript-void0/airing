@@ -13,5 +13,8 @@ namespace al_utils_app.Models
         public int? TimeUntilAiring { get; set; }
         [JsonPropertyName("episode")]
         public int? Episode { get; set; }
+
+        [JsonPropertyName("airingAt")]
+        public int? AiringAt { get; set; }
     }
 }

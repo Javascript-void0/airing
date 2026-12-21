@@ -72,7 +72,7 @@ namespace al_utils_app.ViewModels
 
         public async Task LoadData(User user = null)
         {
-            (List<MediaListEntry> mediaList, List<Activity> activityList, User loadedUser) = await API.GetData(user);
+            (List<MediaListEntry> mediaList, List<Activity> activityList, User loadedUser) = await Query.GetData(user);
             ReleasingList = new ObservableCollection<MediaListEntry>(
                 mediaList.Where(x => x.Details.Status == "RELEASING")
                          .Where(x => x.Details.Airing != null)

@@ -32,5 +32,7 @@ namespace al_utils_app.Models
         public DeleteActivity DeleteActivity { get; set; }
         [JsonPropertyName("Character")]
         public Character Character { get; set; }
+        [JsonPropertyName("MediaListCollection")]
+        public MediaListCollection MediaListCollection { get; set; }
     }
 }
