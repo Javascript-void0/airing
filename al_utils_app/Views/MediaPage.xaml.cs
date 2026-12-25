@@ -16,8 +16,8 @@ namespace al_utils_app.Views
     //TODO: additional details
     public partial class MediaPage : TabbedPage
     {
-        string queryAnime = $@"query ($id: Int) {{
-  Media(id: $id) {{ 
+        string queryAnime = $@"query ($mediaId: Int) {{
+  Media(id: $mediaId) {{ 
     id
     description
     startDate {{
@@ -91,8 +91,8 @@ namespace al_utils_app.Views
   }}
 }}";
 
-        string queryManga = $@"query ($id: Int) {{
-  Media(id: $id) {{ 
+        string queryManga = $@"query ($mediaId: Int) {{
+  Media(id: $mediaId) {{ 
     id
     description
     startDate {{
@@ -164,8 +164,8 @@ namespace al_utils_app.Views
   }}
 }}";
 
-        string queryCharacter = $@"query ($id: Int) {{
-  Character (id: $id) {{
+        string queryCharacter = $@"query ($mediaId: Int) {{
+  Character (id: $mediaId) {{
     id
     name {{
       full
@@ -188,17 +188,11 @@ namespace al_utils_app.Views
   }}
 }}";
 
-        private int mediaID;
-        private Dictionary<string, object> BuildVariables()
-        {
-            Dictionary<string, object> variables = new Dictionary<string, object>();
-            variables.Add("id", this.mediaID);
-            return variables;
-        }
+        private int mediaId;
 
-        internal MediaPage(int mediaID, TypeEnum.Type type)
+        internal MediaPage(int mediaId, TypeEnum.Type type)
         {
-            this.mediaID = mediaID;
+            this.mediaId = mediaId;
             InitializeComponent();
             BindingContext = this;
             backIcon.Source = ImageSource.FromResource("al_utils_app.Images.arrow-left.png");
@@ -252,14 +246,14 @@ namespace al_utils_app.Views
                     query = queryAnime;
                     break;
             }
-            Response data = await Request.RequestDataAsync(query, BuildVariables());
+            Response data = await Request.RequestDataAsync(query, Request.BuildVariables(mediaId: mediaId));
             var dict = data.Data.Media;
             return dict;
         }
 
         private async Task<Character> GetCharacterData()
         {
-            Response data = await Request.RequestDataAsync(queryCharacter, BuildVariables());
+            Response data = await Request.RequestDataAsync(queryCharacter, Request.BuildVariables(mediaId: mediaId));
             var dict = data.Data.Character;
             return dict;
         }

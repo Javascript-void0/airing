@@ -16,13 +16,21 @@ namespace al_utils_app
         private static readonly HttpClient client = new HttpClient();
         public static readonly Dictionary<string, object> EMPTY_VARS = new Dictionary<string, object>();
 
-        public static Dictionary<string, object> BuildVariables(string userName=null, int? userId=null)
+        public static Dictionary<string, object> BuildVariables(
+            string userName=null, 
+            int? userId=null, 
+            string search=null,
+            int? mediaId=null)
         {
             Dictionary<string, object> variables = new Dictionary<string, object>();
             if (userName != null)
                 variables.Add("userName", userName);
             if (userId != null)
                 variables.Add("userId", userId);
+            if (search != null)
+                variables.Add("search", search);
+            if (mediaId != null)
+                variables.Add("mediaId", mediaId);
             return variables;
         }
 

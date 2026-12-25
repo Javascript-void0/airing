@@ -159,7 +159,24 @@ namespace al_utils_app.ViewModels
             Response data = await Request.RequestDataAsync(airing_query, Request.BuildVariables(userName: user.Name));
 
             var lists = data.Data.MediaListCollection.Lists;
+            var entries = HandleList(lists);
 
+
+
+
+            // load activities
+            data = await Request.RequestDataAsync(activity_query, Request.BuildVariables(userId: user.ID));
+
+            // only care about list updates, ignore other msg types
+            List<Activity> activityList = data.Data.Page.Activities;
+
+            activityList = activityList.Where(x => x.TypeName == "ListActivity").ToList();
+
+            return (entries, activityList, user);
+        }
+
+        public static List<MediaListEntry> HandleList(List<MediaListGroup> lists)
+        {
             // only care about planning and current lists; ignore custom lists
             lists = lists.Where(x => x.Name == "Planning" || x.Name == "Watching").ToList();
 
@@ -177,19 +194,7 @@ namespace al_utils_app.ViewModels
             ).ToList();
 
             // sort by next episode
-            entries.OrderBy(x => x.Details.Airing.TimeUntilAiring).ToList();
-
-
-
-
-            // load activities
-            data = await Request.RequestDataAsync(activity_query, Request.BuildVariables(userId: user.ID));
-            // only care about list updates, ignore other msg types
-            List<Activity> activityList = data.Data.Page.Activities;
-
-            activityList = activityList.Where(x => x.TypeName == "ListActivity").ToList();
-
-            return (entries, activityList, user);
+            return entries.OrderBy(x => x.Details.Airing.TimeUntilAiring).ToList();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
