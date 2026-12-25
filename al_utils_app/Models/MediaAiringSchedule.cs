@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace al_utils_app.Models
 {
-    internal class MediaAiringSchedule
+    public class MediaAiringSchedule
     {
         [JsonPropertyName("id")]
         public int? Id { get; set; }

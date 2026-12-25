@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 
 namespace al_utils_app.ViewModels
@@ -72,7 +73,7 @@ namespace al_utils_app.ViewModels
 
         public async Task LoadData(User user = null)
         {
-            (List<MediaListEntry> mediaList, List<Activity> activityList, User loadedUser) = await Query.GetData(user);
+            (List<MediaListEntry> mediaList, List<Activity> activityList, User loadedUser) = await GetData(user);
             ReleasingList = new ObservableCollection<MediaListEntry>(
                 mediaList.Where(x => x.Details.Status == "RELEASING")
                          .Where(x => x.Details.Airing != null)
@@ -85,6 +86,110 @@ namespace al_utils_app.ViewModels
                          .ToList());
             ActivityList = new ObservableCollection<Activity>(activityList.ToList());
             instance.ForUser = loadedUser.Name;
+        }
+
+        public static async Task<(List<MediaListEntry>, List<Activity>, User)> GetData(User user = null)
+        {
+            string airing_query = $@"query UserAiringAnime($userName: String!) {{
+    MediaListCollection(userName: $userName,type: ANIME, status_in: [PLANNING, CURRENT]) {{
+        lists {{
+            name
+            entries {{
+                progress
+                media {{
+                    id
+                    title {{
+                        romaji
+                        english
+                    }}
+                    episodes
+                    status
+                    coverImage {{
+                        extraLarge
+                    }}
+                    nextAiringEpisode {{
+                        id
+                        episode
+                        airingAt
+                        timeUntilAiring
+                    }}
+                }}
+            }}
+        }}
+    }}
+}}
+";
+
+            var activity_query = $@"query($userId: Int) {{
+    Page(page: 1, perPage: 50) {{
+        activities(userId: $userId, sort: ID_DESC) {{
+            __typename
+            ... on ListActivity{{
+                id
+                status
+                progress
+                createdAt
+                media {{
+                    id
+                    coverImage {{
+                        extraLarge
+                    }}
+                    title {{
+                        romaji
+                        english
+                        native
+                    }}
+                }}
+                likes {{
+                    id
+                }}
+            }}
+        }}
+    }}
+}}
+";
+
+            if (user == null)
+            {
+                var currentUser = Preferences.Get("currentUser", "");
+                var userId = Preferences.Get("userId", -1);
+                user = new User(currentUser, userId);
+            }
+
+            Response data = await Request.RequestDataAsync(airing_query, Request.BuildVariables(userName: user.Name));
+
+            var lists = data.Data.MediaListCollection.Lists;
+
+            // only care about planning and current lists; ignore custom lists
+            lists = lists.Where(x => x.Name == "Planning" || x.Name == "Watching").ToList();
+
+            // join both list entries into one
+            var entries = lists[0].Entries;
+            entries.AddRange(lists[1].Entries);
+
+            // filter by releasing status, ensure data have date of releasing
+            entries = entries.Where(x =>
+                x.Details.Airing != null &&
+                (
+                    x.Details.Status == "RELEASING" ||
+                    x.Details.Status == "NOT_YET_RELEASED"
+                )
+            ).ToList();
+
+            // sort by next episode
+            entries.OrderBy(x => x.Details.Airing.TimeUntilAiring).ToList();
+
+
+
+
+            // load activities
+            data = await Request.RequestDataAsync(activity_query, Request.BuildVariables(userId: user.ID));
+            // only care about list updates, ignore other msg types
+            List<Activity> activityList = data.Data.Page.Activities;
+
+            activityList = activityList.Where(x => x.TypeName == "ListActivity").ToList();
+
+            return (entries, activityList, user);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

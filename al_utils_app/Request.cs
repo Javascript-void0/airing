@@ -14,7 +14,17 @@ namespace al_utils_app
     {
         private const string URL = "https://graphql.anilist.co";
         private static readonly HttpClient client = new HttpClient();
+        public static readonly Dictionary<string, object> EMPTY_VARS = new Dictionary<string, object>();
 
+        public static Dictionary<string, object> BuildVariables(string userName=null, int? userId=null)
+        {
+            Dictionary<string, object> variables = new Dictionary<string, object>();
+            if (userName != null)
+                variables.Add("userName", userName);
+            if (userId != null)
+                variables.Add("userId", userId);
+            return variables;
+        }
 
         public static async Task<Response> RequestDataAsync(string query, Dictionary<string, object> variables, string testToken=null, bool needAuth=false)
         {
@@ -36,7 +46,8 @@ namespace al_utils_app
             // request
             HttpResponseMessage response;
             if (needAuth)
-                response = client.PostAsync(URL, new StringContent(jsonString, Encoding.UTF8, "application/json")).GetAwaiter().GetResult(); // bruh whyyy https://stackoverflow.com/a/56944433/19656554
+                // https://stackoverflow.com/a/56944433/19656554
+                response = client.PostAsync(URL, new StringContent(jsonString, Encoding.UTF8, "application/json")).GetAwaiter().GetResult();
             else
                 response = await client.PostAsync(URL, new StringContent(jsonString, Encoding.UTF8, "application/json"));
 
@@ -44,6 +55,7 @@ namespace al_utils_app
 
             if (!response.IsSuccessStatusCode)
                 return null;
+
             jsonString = await response.Content.ReadAsStringAsync();
 
             Response data = JsonSerializer.Deserialize<Response>(jsonString);

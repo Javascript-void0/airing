@@ -4,7 +4,7 @@ using System.Text;
 
 namespace al_utils_app.Models
 {
-    class TypeEnum
+    public class TypeEnum
     {
         public enum Type
         {

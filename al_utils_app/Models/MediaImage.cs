@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class MediaImage
+    public class MediaImage
     {
         [JsonPropertyName("extraLarge")]
         public string ExtraLarge { get; set; }

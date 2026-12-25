@@ -38,10 +38,9 @@ namespace al_utils_app.Views
             textbox.Text = "";
         }
 
-        private string BuildQuery()
+        private async void submitButton_Clicked(object sender, EventArgs e)
         {
-            return $@"
-                query{{
+            string query = $@"query{{
     Viewer{{
         name
         id
@@ -51,23 +50,22 @@ namespace al_utils_app.Views
     }}
 }}
 ";
-        }
-
-        private async void submitButton_Clicked(object sender, EventArgs e)
-        {
             var token = textbox.Text;
             // check authorized
-            Response r = await Request.RequestDataAsync(BuildQuery(), new Dictionary<string, object>(), token);
+            Response r = await Request.RequestDataAsync(query, new Dictionary<string, object>(), testToken: token);
             if (r != null)
             {
+                // save token
                 Authentication.SaveAccessToken(token);
 
+                // save user info
                 var username = r.Data.Viewer.Name;
                 var userId = r.Data.Viewer.Id;
                 Preferences.Set("currentUser", username);
                 Preferences.Set("userId", userId);
                 User user = new User(username, userId);
 
+                // open mainpage as root
                 var rootPage = Navigation.NavigationStack.ToList()[0];
                 Navigation.InsertPageBefore(new MainPage(user), rootPage);
                 await Navigation.PopToRootAsync();

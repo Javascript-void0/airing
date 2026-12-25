@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class MediaTag
+    public class MediaTag
     {
         [JsonPropertyName("name")]
         public string Name { get; set; }

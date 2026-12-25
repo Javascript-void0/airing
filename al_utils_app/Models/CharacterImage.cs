@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class CharacterImage
+    public class CharacterImage
     {
         [JsonPropertyName("large")]
         public string Large { get; set; }

@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class MediaEdge
+    public class MediaEdge
     {
         [JsonPropertyName("node")]
         public MediaDetails Node { get; set; }

@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class Date
+    public class Date
     {
         [JsonPropertyName("year")]
         public int? Year { get; set; }

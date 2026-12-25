@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class MediaRelation
+    public class MediaRelation
     {
         [JsonPropertyName("edges")]
         public List<MediaEdge> Edge { get; set; }

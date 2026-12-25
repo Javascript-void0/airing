@@ -143,7 +143,7 @@ namespace al_utils_app.Views
                 case "Cancel":
                     break;
                 case "Delete Activity":
-                    var isDeleted = Mutation.DeleteActivity(activity).Result;
+                    var isDeleted = DeleteActivityMutation(activity).Result;
                     if (isDeleted)
                     {
                         viewModel.DeleteActivity(activity);
@@ -153,6 +153,28 @@ namespace al_utils_app.Views
                 case "Open Activity in WebView":
                     await Navigation.PushAsync(new WebViewPage("https://anilist.co/activity/" + activity.Id));
                     break;
+            }
+        }
+
+        public async static Task<bool> DeleteActivityMutation(Activity activity)
+        {
+            var query = $@"mutation {{
+    DeleteActivity(id:{activity.Id}) {{
+        deleted
+    }}
+}}";
+            Response r = await Request.RequestDataAsync(query, Request.EMPTY_VARS, needAuth: true);
+            if (r != null)
+            {
+                var isDeleted = r.Data.DeleteActivity.Deleted;
+                if (isDeleted)
+                    return true;
+                return false;
+            }
+            else
+            {
+                Debug.WriteLine("Error: Activity not deleted");
+                return false;
             }
         }
 

@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class Activity
+    public class Activity
     {
         [JsonPropertyName("__typename")]
         public string TypeName { get; set; }

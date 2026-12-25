@@ -8,7 +8,7 @@ using Xamarin.Forms;
 
 namespace al_utils_app.Models
 {
-    internal class MediaDetails
+    public class MediaDetails
     {
         private int id;
         [JsonPropertyName("id")]

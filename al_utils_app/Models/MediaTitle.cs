@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class MediaTitle
+    public class MediaTitle
     {
         [JsonPropertyName("english")]
         public string English { get; set; }
