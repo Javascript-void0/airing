@@ -2,7 +2,7 @@
 <TabbedPage xmlns="http://xamarin.com/schemas/2014/forms"
             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
             x:Class="al_utils_app.Views.MediaPage"
-            xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core"
+            xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core" xmlns:models="clr-namespace:al_utils_app.Models"
             android:TabbedPage.ToolbarPlacement="Top"
             BarBackgroundColor="{Binding CoverImageColor}"
             NavigationPage.HasNavigationBar="False">
@@ -13,20 +13,18 @@
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="TextColor" Value="White"/>
         </Style>
-        <Style Class="genreFrame" TargetType="Frame">
-            <Setter Property="BackgroundColor" Value="#3c3836"/>
-            <Setter Property="Padding" Value="20,10"/>
-            <Setter Property="Margin" Value="0,0,0,15"/>
-        </Style>
-        <Style Class="tagFrame" TargetType="Frame">
-            <Setter Property="BackgroundColor" Value="#262524"/>
-            <Setter Property="Padding" Value="20,10"/>
-            <Setter Property="Margin" Value="0,0,0,15"/>
-        </Style>
         <Style TargetType="Label" Class="heading">
             <Setter Property="FontFamily" Value="Jost"/>
             <Setter Property="FontSize" Value="24"/>
             <Setter Property="TextColor" Value="White"/>
+        </Style>
+        <Style x:Key="GenreFrameStyle" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#2D3748" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style x:Key="TagFrameStyle" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#1A202C" />
+            <Setter Property="CornerRadius" Value="8" />
         </Style>
     </TabbedPage.Resources>
     <ContentPage Title="Overview">
@@ -41,7 +39,7 @@
                         <Image x:Name="banner" 
                             Source="{Binding BannerImageURL}"
                             Aspect="AspectFill"
-                            BackgroundColor="#262524" 
+                            BackgroundColor="{Binding BannerBackgroundColor}" 
                             AbsoluteLayout.LayoutBounds="0,0,1,225"
                             AbsoluteLayout.LayoutFlags="WidthProportional"/>
                         <Frame BackgroundColor="#000" 
@@ -213,16 +211,36 @@
 
 
                     <!-- genres -->
-                    <StackLayout Margin="15,10,15,0"
-                                 Padding="0">
-                        <FlexLayout x:Name="genresFlex" 
-                                    Direction="Row" 
-                                    AlignItems="Start" 
+                    <StackLayout Margin="15,10,15,0" Padding="0">
+                        <FlexLayout Direction="Row"
+                                    AlignItems="Start"
                                     JustifyContent="Start"
-                                    Wrap="Wrap">
+                                    Wrap="Wrap"
+                                    BindableLayout.ItemsSource="{Binding Tags}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:TagItem">
+                                    <ContentView Padding="0,0,15,15" FlexLayout.Shrink="0">
+                                        <Frame BackgroundColor="#262524"
+                                               Padding="20,10"
+                                               HasShadow="False">
+                                            <Frame.Triggers>
+                                                <DataTrigger TargetType="Frame"
+                                                             Binding="{Binding IsGenre}"
+                                                             Value="True">
+                                                    <Setter Property="BackgroundColor" Value="#3c3836"/>
+                                                </DataTrigger>
+                                            </Frame.Triggers>
+                                            <Label Text="{Binding Text}" StyleClass="info"
+                                                   LineBreakMode="NoWrap"
+                                                   MaxLines="1"
+                                                   VerticalOptions="Center"/>
+                                        </Frame>
+                                    </ContentView>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
                         </FlexLayout>
                     </StackLayout>
-    
+
                 </StackLayout>
     
             </ScrollView>
@@ -247,7 +265,8 @@
                     <Label Text="Related" StyleClass="heading"/>
                 </Frame>
             </Frame>
-            <ListView x:Name="relatedMediaList" RowHeight="170" SelectionMode="None">
+            <ListView x:Name="relatedMediaList" RowHeight="170" SelectionMode="None"
+                      ItemsSource="{Binding RelatedMediaList}">
                 <ListView.Footer>
                     <Frame HeightRequest="50" BackgroundColor="Transparent" Margin="0" Padding="0"/>
                 </ListView.Footer>
@@ -295,7 +314,8 @@
                     <Label Text="Characters" StyleClass="heading"/>
                 </Frame>
             </Frame>
-            <ListView x:Name="relatedCharacterList" RowHeight="170" SelectionMode="None">
+            <ListView x:Name="relatedCharacterList" RowHeight="170" SelectionMode="None"
+                      ItemsSource="{Binding RelatedCharacterList}">
                 <ListView.Footer>
                     <Frame HeightRequest="50" BackgroundColor="Transparent" Margin="0" Padding="0"/>
                 </ListView.Footer>
