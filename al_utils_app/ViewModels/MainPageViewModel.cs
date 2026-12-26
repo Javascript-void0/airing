@@ -14,8 +14,9 @@ using Xamarin.Forms;
 
 namespace al_utils_app.ViewModels
 {
-    internal class MainPageViewModel : INotifyPropertyChanged
+    internal class MainPageViewModel : ViewModel
     {
+
         private static List<MediaListEntry> mediaList = new List<MediaListEntry>();
 
         private ObservableCollection<MediaListEntry> _releasingList;
@@ -27,8 +28,7 @@ namespace al_utils_app.ViewModels
                 if (_releasingList != value)
                 {
                     _releasingList = value;
-                    if (PropertyChanged != null)
-                        PropertyChanged(this, new PropertyChangedEventArgs("ReleasingList"));
+                    OnPropertyChanged(nameof(ReleasingList));
                 }
             }
         }
@@ -41,8 +41,7 @@ namespace al_utils_app.ViewModels
                 if (_notYetReleasedList != value)
                 {
                     _notYetReleasedList = value;
-                    if (PropertyChanged != null)
-                        PropertyChanged(this, new PropertyChangedEventArgs("NotYetReleasedList"));
+                    OnPropertyChanged(nameof(NotYetReleasedList));
                 }
             }
         }
@@ -55,8 +54,7 @@ namespace al_utils_app.ViewModels
                 if (_activityList != value)
                 {
                     _activityList = value;
-                    if (PropertyChanged != null)
-                        PropertyChanged(this, new PropertyChangedEventArgs("ActivityList"));
+                    OnPropertyChanged(nameof(ActivityList));
                 }
             }
         }
@@ -175,6 +173,28 @@ namespace al_utils_app.ViewModels
             return (entries, activityList, user);
         }
 
+        public async Task<bool> DeleteActivityMutation(Activity activity)
+        {
+            var query = $@"mutation {{
+    DeleteActivity(id:{activity.Id}) {{
+        deleted
+    }}
+}}";
+            Response r = await Request.RequestDataAsync(query, Request.EMPTY_VARS, needAuth: true);
+            if (r != null)
+            {
+                var isDeleted = r.Data.DeleteActivity.Deleted;
+                if (isDeleted)
+                    return true;
+                return false;
+            }
+            else
+            {
+                Debug.WriteLine("Error: Activity not deleted");
+                return false;
+            }
+        }
+
         public static List<MediaListEntry> HandleList(List<MediaListGroup> lists)
         {
             // only care about planning and current lists; ignore custom lists
@@ -196,12 +216,6 @@ namespace al_utils_app.ViewModels
             // sort by next episode
             return entries.OrderBy(x => x.Details.Airing.TimeUntilAiring).ToList();
         }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-		{
-			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-		}
 
         public async Task OnAppearing()
         {

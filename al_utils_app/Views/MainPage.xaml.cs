@@ -143,7 +143,7 @@ namespace al_utils_app.Views
                 case "Cancel":
                     break;
                 case "Delete Activity":
-                    var isDeleted = DeleteActivityMutation(activity).Result;
+                    var isDeleted = viewModel.DeleteActivityMutation(activity).Result;
                     if (isDeleted)
                     {
                         viewModel.DeleteActivity(activity);
@@ -156,27 +156,6 @@ namespace al_utils_app.Views
             }
         }
 
-        public async static Task<bool> DeleteActivityMutation(Activity activity)
-        {
-            var query = $@"mutation {{
-    DeleteActivity(id:{activity.Id}) {{
-        deleted
-    }}
-}}";
-            Response r = await Request.RequestDataAsync(query, Request.EMPTY_VARS, needAuth: true);
-            if (r != null)
-            {
-                var isDeleted = r.Data.DeleteActivity.Deleted;
-                if (isDeleted)
-                    return true;
-                return false;
-            }
-            else
-            {
-                Debug.WriteLine("Error: Activity not deleted");
-                return false;
-            }
-        }
 
         protected override async void OnAppearing()
         {
@@ -200,18 +179,6 @@ namespace al_utils_app.Views
             activityList.ItemsSource = viewModel.ActivityList;
         }
 
-        private int IsID(string s)
-        {
-            try
-            {
-                var x = Int32.Parse(s);
-                return x;
-            }
-            catch
-            {
-                return -1;
-            }
-        }
 
         private async Task SearchUserByID(int ID)
         {
@@ -295,7 +262,7 @@ namespace al_utils_app.Views
             }
             else if (result != null && result != "")
             {
-                var x = IsID(result);
+                var x = Utils.IsID(result);
                 if (x != -1)
                 {
                     await SearchUserByID(x);
