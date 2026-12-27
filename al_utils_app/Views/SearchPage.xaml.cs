@@ -35,6 +35,10 @@ namespace al_utils_app.Views
 }}
 ";
             Response data = await Request.RequestDataAsync(query, Request.BuildVariables(search: search));
+
+            if (data == null)
+                return new List<MediaDetails>();
+
             var dict = data.Data.Page.Results;
             return dict;
         }

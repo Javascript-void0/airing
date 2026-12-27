@@ -68,6 +68,9 @@ namespace al_utils_app.Views
             // request data for each id in list
             Response data = await Request.RequestDataAsync(BuildQuery(), new Dictionary<string, object>());
 
+            if (data == null)
+                return;
+
             var dict = data.Data.Pages;
             List<MediaDetails> mediaList = new List<MediaDetails>();
 

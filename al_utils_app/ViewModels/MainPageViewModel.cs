@@ -72,6 +72,7 @@ namespace al_utils_app.ViewModels
         public async Task LoadData(User user = null)
         {
             (List<MediaListEntry> mediaList, List<Activity> activityList, User loadedUser) = await GetData(user);
+
             ReleasingList = new ObservableCollection<MediaListEntry>(
                 mediaList.Where(x => x.Details.Status == "RELEASING")
                          .Where(x => x.Details.Airing != null)
@@ -156,6 +157,9 @@ namespace al_utils_app.ViewModels
 
             Response data = await Request.RequestDataAsync(airing_query, Request.BuildVariables(userName: user.Name));
 
+            if (data == null)
+                return (new List<MediaListEntry>(), new List<Activity>(), user);
+
             var lists = data.Data.MediaListCollection.Lists;
             var entries = HandleList(lists);
 
@@ -164,6 +168,9 @@ namespace al_utils_app.ViewModels
 
             // load activities
             data = await Request.RequestDataAsync(activity_query, Request.BuildVariables(userId: user.ID));
+
+            if (data == null)
+                return (new List<MediaListEntry>(), new List<Activity>(), user);
 
             // only care about list updates, ignore other msg types
             List<Activity> activityList = data.Data.Page.Activities;
@@ -191,6 +198,7 @@ namespace al_utils_app.ViewModels
             else
             {
                 Debug.WriteLine("Error: Activity not deleted");
+                DependencyService.Get<IToast>().Show("Error: Activity not deleted");
                 return false;
             }
         }

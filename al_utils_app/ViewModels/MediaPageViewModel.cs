@@ -210,6 +210,10 @@ namespace al_utils_app.ViewModels
                     break;
             }
             Response data = await Request.RequestDataAsync(query, Request.BuildVariables(mediaId: mediaId));
+
+            if (data == null)
+                return null;
+
             var dict = data.Data.Media;
             return dict;
         }
@@ -217,6 +221,10 @@ namespace al_utils_app.ViewModels
         private async Task<Character> GetCharacterData()
         {
             Response data = await Request.RequestDataAsync(queryCharacter, Request.BuildVariables(mediaId: mediaId));
+
+            if (data == null)
+                return null;
+
             var dict = data.Data.Character;
             return dict;
         }
@@ -257,6 +265,11 @@ namespace al_utils_app.ViewModels
         {
             MediaDetails details = await GetData(type);
                         
+            if (details == null)
+            {
+                DependencyService.Get<IToast>().Show("Error: API Request Failed");
+                return;
+            }
 
             Description = details.DescriptionFullFormat;
             if (details.BannerImage != null)
@@ -341,6 +354,8 @@ namespace al_utils_app.ViewModels
         public async Task FillCharacterData()
         {
             Character details = await GetCharacterData();
+
+            if (details == null) return;
 
             Description = details.Description;
             CoverImageURL = details.Image.Large;
