@@ -14,7 +14,6 @@ using Xamarin.Forms.Xaml;
 
 namespace al_utils_app.Views
 {
-    //TODO: additional details
     public partial class MediaPage : TabbedPage
     {
         private int mediaId;
@@ -34,9 +33,15 @@ namespace al_utils_app.Views
             {
                 case TypeEnum.Type.Anime:
                     viewModel.FillData(type);
+                    mangaDiv.IsVisible = false;
+                    mangaChapter.IsVisible = false;
+                    mangaVolumes.IsVisible = false;
                     break;
                 case TypeEnum.Type.Manga:
                     viewModel.FillData(type);
+                    animeDuration.IsVisible = false;
+                    animeEpisodes.IsVisible = false;
+                    animeSeason.IsVisible = false;
                     break;
                 case TypeEnum.Type.Character:
                     viewModel.FillCharacterData();

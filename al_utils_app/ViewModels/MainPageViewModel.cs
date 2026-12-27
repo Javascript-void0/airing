@@ -112,7 +112,7 @@ namespace al_utils_app.ViewModels
             ReleasingIsEmpty = ReleasingList.Count == 0;
             NotYetReleasedIsEmpty = NotYetReleasedList.Count == 0;
             ActivityList = new ObservableCollection<Activity>(activityList.ToList());
-            instance.ForUser = loadedUser.Name;
+            ForUser = loadedUser.Name;
         }
 
         public static async Task<(List<MediaListEntry>, List<Activity>, User)> GetData(User user = null)
@@ -311,12 +311,45 @@ namespace al_utils_app.ViewModels
         public void HideMedia(MediaListEntry media)
         {
             ReleasingList.Remove(media);
-            instance.ReleasingCount = ReleasingList.Count;
+            ReleasingCount = ReleasingList.Count;
         }
 
         public void DeleteActivity(Activity activity)
         {
             ActivityList.Remove(activity);
+        }
+
+        private string forUser;
+        public string ForUser
+        {
+            get { return forUser; }
+            set
+            {
+                forUser = value;
+                OnPropertyChanged(nameof(ForUser));
+            }
+        }
+
+        private int releasingCount;
+        public int ReleasingCount
+        {
+            get { return releasingCount; }
+            set
+            {
+                releasingCount = value;
+                OnPropertyChanged(nameof(ReleasingCount));
+            }
+        }
+
+        private int notYetReleasedCount;
+        public int NotYetReleasedCount
+        {
+            get { return notYetReleasedCount; }
+            set
+            {
+                notYetReleasedCount = value;
+                OnPropertyChanged(nameof(NotYetReleasedCount));
+            }
         }
     }
 }

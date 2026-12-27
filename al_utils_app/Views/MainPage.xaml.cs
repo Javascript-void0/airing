@@ -32,41 +32,7 @@ namespace al_utils_app.Views
         // todo:
         // completed but current
         // full schedule
-        
 
-
-        private string forUser;
-        public string ForUser
-        {
-            get { return forUser; }
-            set
-            {
-                forUser = value;
-                OnPropertyChanged(nameof(ForUser));
-            }
-        }
-
-        private int releasingCount;
-        public int ReleasingCount
-        {
-            get { return releasingCount; }
-            set
-            {
-                releasingCount = value;
-                OnPropertyChanged(nameof(ReleasingCount));
-            }
-        }
-
-        private int notYetReleasedCount;
-        public int NotYetReleasedCount
-        {
-            get { return notYetReleasedCount; }
-            set
-            {
-                notYetReleasedCount = value;
-                OnPropertyChanged(nameof(NotYetReleasedCount));
-            }
-        }
 
         private MainPageViewModel viewModel;
         public MainPage(User user = null)
@@ -98,11 +64,10 @@ namespace al_utils_app.Views
             refreshView3.Command = refreshCommand3;
 
             viewModel = new MainPageViewModel(this, user);
+            BindingContext = viewModel;
             releasedGrid.BindingContext = viewModel;
             notYetReleasedGrid.BindingContext = viewModel;
             activityList.BindingContext = viewModel;
-            releasedEmptyView.BindingContext = viewModel;
-            notYetReleasedEmptyView.BindingContext = viewModel;
         }
 
         internal async void LongPressMenu(MediaListEntry media)
@@ -122,7 +87,6 @@ namespace al_utils_app.Views
                     break;
                 case "Hide":
                     Hidden.Hide(media.Details.Id);
-                    //RemoveCard(gestureView, g);
                     viewModel.HideMedia(media);
                     Hidden.SaveHiddenList();
 
@@ -164,17 +128,17 @@ namespace al_utils_app.Views
             await viewModel.OnAppearing();
 
             // TODO: maybe update before appearing
-            if (ReleasingCount != viewModel.ReleasingList.Count ||
+            if (viewModel.ReleasingCount != viewModel.ReleasingList.Count ||
                 BindableLayout.GetItemsSource(releasedGrid) == null)
             {
-                ReleasingCount = viewModel.ReleasingList.Count;
+                viewModel.ReleasingCount = viewModel.ReleasingList.Count;
                 BindableLayout.SetItemsSource(releasedGrid, viewModel.ReleasingList);
             }
 
-            if (NotYetReleasedCount != viewModel.NotYetReleasedList.Count || 
+            if (viewModel.NotYetReleasedCount != viewModel.NotYetReleasedList.Count || 
                 BindableLayout.GetItemsSource(notYetReleasedGrid) == null)
             {
-                NotYetReleasedCount = viewModel.NotYetReleasedList.Count;
+                viewModel.NotYetReleasedCount = viewModel.NotYetReleasedList.Count;
                 BindableLayout.SetItemsSource(notYetReleasedGrid, viewModel.NotYetReleasedList);
             }
 

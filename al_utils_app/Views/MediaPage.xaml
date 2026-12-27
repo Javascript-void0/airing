@@ -162,22 +162,22 @@
                             StyleClass="info"/>
                         <Label Text="{Binding EndDate, StringFormat='End Date: {0}'}" 
                             StyleClass="info"/>
-                        <Label Text="{Binding Season, StringFormat='Season: {0}'}" 
+                        <Label Text="{Binding Season, StringFormat='Season: {0}'}" x:Name="animeSeason"
                             StyleClass="info"/>
                         <Label Text="{Binding Format, StringFormat='Format: {0}'}" 
                             StyleClass="info"/>
                         <Label Text="{Binding Status, StringFormat='Status: {0}'}" 
                             StyleClass="info"/>
-                        <Label Text="{Binding Episodes, StringFormat='Episodes: {0}'}" 
+                        <Label Text="{Binding Episodes, StringFormat='Episodes: {0}'}" x:Name="animeEpisodes"
                             StyleClass="info"/>
-                        <Label Text="{Binding Duration, StringFormat='Duration: {0} mins'}" 
+                        <Label Text="{Binding Duration, StringFormat='Duration: {0} mins'}" x:Name="animeDuration"
                             StyleClass="info"/>
     
-                        <BoxView StyleClass="hr"/>
+                        <BoxView StyleClass="hr" x:Name="mangaDiv"/>
 
-                        <Label Text="{Binding Chapters, StringFormat='Chapters: {0}'}" 
+                        <Label Text="{Binding Chapters, StringFormat='Chapters: {0}'}"  x:Name="mangaChapter"
                             StyleClass="info"/>
-                        <Label Text="{Binding Volumes, StringFormat='Volumes: {0}'}" 
+                        <Label Text="{Binding Volumes, StringFormat='Volumes: {0}'}"  x:Name="mangaVolumes"
                             StyleClass="info"/>
                         
                         <BoxView StyleClass="hr"/>
