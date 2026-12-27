@@ -25,5 +25,7 @@ namespace al_utils_app.Models
         public string BloodType { get; set; }
         [JsonPropertyName("siteUrl")]
         public string SiteUrl { get; set; }
+        [JsonPropertyName("media")]
+        public MediaRelation Media { get; set; }
     }
 }

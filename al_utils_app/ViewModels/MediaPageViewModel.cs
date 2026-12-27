@@ -3,6 +3,7 @@ using al_utils_app.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Threading.Tasks;
@@ -188,6 +189,21 @@ namespace al_utils_app.ViewModels
     age
     bloodType
     siteUrl
+    media {{
+      nodes {{
+        id
+        type
+        format
+        coverImage {{
+          extraLarge
+        }}
+        title {{
+          romaji
+          english
+          native
+        }}
+      }}
+    }}
   }}
 }}";
 
@@ -355,6 +371,9 @@ namespace al_utils_app.ViewModels
         {
             Character? details = await GetCharacterData();
 
+            Debug.WriteLine(details.Media);
+            Debug.WriteLine(details.Media.Edge.Count);
+
             if (details == null) return;
 
             Description = details.Description;
@@ -368,36 +387,11 @@ namespace al_utils_app.ViewModels
             Gender = details.Gender;
             DateOfBirth = details.DateOfBirth.ToString();
             BloodType = details.BloodType;
-        }
 
-        //private void AddTag(string text, string styleClass)
-        //{
-        //    StackLayout s = new StackLayout()
-        //    {
-        //        Orientation = StackOrientation.Horizontal
-        //    };
-        //    Frame f = new Frame()
-        //    {
-        //        StyleClass = new List<string>() { styleClass }
-        //    };
-        //    Label l = new Label()
-        //    {
-        //        Text = text,
-        //        StyleClass = new List<string>() { "info" },
-        //    };
-        //    f.Content = l;
-        //    //genresFlex.Children.Add(f);
-        //    BoxView b = new BoxView()
-        //    {
-        //        BackgroundColor = Color.Transparent,
-        //        WidthRequest = 15
-        //    };
-        //    s.Children.Add(f);
-        //    s.Children.Add(b);
-        //    genresFlex.Children.Add(s);
-        //    //genresFlex.Children.Add(f);
-        //    //genresFlex.Children.Add(b);
-        //}
+            Debug.WriteLine(details.Media.Edge.Count);
+
+            RelatedMediaList = new ObservableCollection<MediaEdge>(details.Media.Edge);
+        }
 
         private Color bannerBackgroundColor = Color.FromHex("#262524");
         public Color BannerBackgroundColor

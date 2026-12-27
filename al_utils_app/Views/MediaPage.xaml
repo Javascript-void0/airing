@@ -307,7 +307,7 @@
     
     
     
-    <ContentPage Title="Characters">
+    <ContentPage Title="Characters" x:Name="charactersTab">
         <StackLayout Spacing="0" BackgroundColor="#c6c3bb">
             <Frame BackgroundColor="{Binding CoverImageColor}" Padding="0" CornerRadius="0">
                 <Frame Background="#73000000">
