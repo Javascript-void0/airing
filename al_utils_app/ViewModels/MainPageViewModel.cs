@@ -19,6 +19,19 @@ namespace al_utils_app.ViewModels
 
         private static List<MediaListEntry> mediaList = new List<MediaListEntry>();
 
+        private bool _releasingIsEmpty;
+        public bool ReleasingIsEmpty
+        {
+            get { return _releasingIsEmpty; }
+            set
+            {
+                if (_releasingIsEmpty != value)
+                {
+                    _releasingIsEmpty = value;
+                    OnPropertyChanged(nameof(ReleasingIsEmpty));
+                }
+            }
+        }
         private ObservableCollection<MediaListEntry> _releasingList;
         public ObservableCollection<MediaListEntry> ReleasingList
         {
@@ -29,6 +42,19 @@ namespace al_utils_app.ViewModels
                 {
                     _releasingList = value;
                     OnPropertyChanged(nameof(ReleasingList));
+                }
+            }
+        }
+        private bool _notYetReleasedIsEmpty;
+        public bool NotYetReleasedIsEmpty
+        {
+            get { return _notYetReleasedIsEmpty; }
+            set
+            {
+                if (_notYetReleasedIsEmpty != value)
+                {
+                    _notYetReleasedIsEmpty = value;
+                    OnPropertyChanged(nameof(NotYetReleasedIsEmpty));
                 }
             }
         }
@@ -83,6 +109,8 @@ namespace al_utils_app.ViewModels
                          .Where(x => x.Details.Airing != null)
                          .Where(x => !Hidden.IsHidden(x.Details.Id))
                          .ToList());
+            ReleasingIsEmpty = ReleasingList.Count == 0;
+            NotYetReleasedIsEmpty = NotYetReleasedList.Count == 0;
             ActivityList = new ObservableCollection<Activity>(activityList.ToList());
             instance.ForUser = loadedUser.Name;
         }
@@ -119,7 +147,7 @@ namespace al_utils_app.ViewModels
 }}
 ";
 
-            var activity_query = $@"query($userId: Int) {{
+            string activity_query = $@"query($userId: Int) {{
     Page(page: 1, perPage: 50) {{
         activities(userId: $userId, sort: ID_DESC) {{
             __typename

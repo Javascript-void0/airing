@@ -101,6 +101,8 @@ namespace al_utils_app.Views
             releasedGrid.BindingContext = viewModel;
             notYetReleasedGrid.BindingContext = viewModel;
             activityList.BindingContext = viewModel;
+            releasedEmptyView.BindingContext = viewModel;
+            notYetReleasedEmptyView.BindingContext = viewModel;
         }
 
         internal async void LongPressMenu(MediaListEntry media)

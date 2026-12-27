@@ -19,6 +19,9 @@
     <None Remove="Images\arrow-left.png" />
     <None Remove="Images\menu.png" />
     <None Remove="Images\mio.png" />
+    <None Remove="Images\none.png" />
+    <None Remove="Images\none1.png" />
+    <None Remove="Images\none2.png" />
     <None Remove="Images\search.png" />
     <None Remove="Images\user.png" />
     <None Remove="Images\x.png" />
@@ -29,7 +32,9 @@
     <EmbeddedResource Include="Fonts\Jost-500-MediumItalic.ttf" />
     <EmbeddedResource Include="Images\arrow-left.png" />
     <EmbeddedResource Include="Images\menu.png" />
-    <EmbeddedResource Include="Images\mio.png" />
+    <EmbeddedResource Include="Images\none.png" />
+    <EmbeddedResource Include="Images\none1.png" />
+    <EmbeddedResource Include="Images\none2.png" />
     <EmbeddedResource Include="Images\search.png" />
     <EmbeddedResource Include="Images\user.png" />
     <EmbeddedResource Include="Images\x.png" />

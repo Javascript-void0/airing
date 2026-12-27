@@ -79,6 +79,13 @@ namespace al_utils_app.Views
             Results = new ObservableCollection<MediaDetails>(results);
 
             resultList.ItemsSource = Results;
+
+            // did search but no results
+            if (Results.Count == 0) // show
+                emptyView.IsVisible = true;
+            else // hide
+                emptyView.IsVisible = false;
+
 		}
 
         private async void TapGestureRecognizer_Tapped(object sender, EventArgs e)

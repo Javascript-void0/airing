@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:multigestureviewplugin="clr-namespace:MultiGestureViewPlugin;assembly=MultiGestureViewPlugin"
             x:Class="al_utils_app.Views.MainPage"
             xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+            xmlns:src="clr-namespace:al_utils_app.ViewModels"
             BarBackgroundColor="#262524"
             SelectedTabColor="White"
             UnselectedTabColor="#888888"
@@ -91,58 +92,66 @@
                      Command="{Binding RefreshCommand}">
                      -->
                 <ScrollView>
-                    <FlexLayout AlignContent="Start" Wrap="Wrap" x:Name="releasedGrid"
-                            Direction="Row" Padding="8">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate>
-                                <multigestureviewplugin:MultiGestureView VibrateOnTap="false" VibrateOnLongPress="true"
-                                    Margin="8" HeightRequest="320" WidthRequest="200"
-                                    LongPressedCommand="{Binding Path=BindingContext.LongPressCommand, Source={x:Reference releasedGrid}}"
-                                    LongPressedCommandParameter="{Binding .}"
-                                    TappedCommand="{Binding Path=BindingContext.TapCommand, Source={x:Reference releasedGrid}}"
-                                    TappedCommandParameter="{Binding .}">
-                                    <Frame Padding="0" CornerRadius="8">
-                                        <AbsoluteLayout>
-                                            <!--cover image-->
-                                            <Image Source="{Binding Details.CoverImage.ExtraLarge}" Aspect="AspectFill"
-                                                   AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"/>
-                                            
-                                            <!--gradient-->
-                                            <Frame AbsoluteLayout.LayoutBounds="0,0,1,1.01" AbsoluteLayout.LayoutFlags="All">
-                                                <Frame.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="Transparent" Offset="0"/>
-                                                        <GradientStop Color="Transparent" Offset="0"/>
-                                                        <GradientStop Color="Transparent" Offset="0"/>
-                                                        <GradientStop Color="#90151515" Offset="0"/>
-                                                        <GradientStop Color="#151515" Offset="0"/>
-                                                    </LinearGradientBrush>
-                                                </Frame.Background>
-                                            </Frame>
-                                            <StackLayout Orientation="Vertical" VerticalOptions="End" Padding="17"
-                                                         AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"> <!--details-->
-                                                <Label Text="{Binding Details.Title.GetTitle}" FontSize="18" TextColor="White" FontFamily="Jost" 
-                                                       LineBreakMode="TailTruncation" MaxLines="2"/> <!--title-->
-                                                <StackLayout Orientation="Horizontal" Spacing="0">
-                                                    <Label Text="{Binding Details.GetNextEpisodeString}" FontSize="16" HorizontalOptions="StartAndExpand"
-                                                           TextColor="White" FontFamily="Jost"/>
-                                                    <Ellipse HorizontalOptions="End" VerticalOptions="Center"
-                                                             Margin="5" HeightRequest="12" WidthRequest="12"
-                                                             IsVisible="{Binding IsBehindProgress}">
-                                                        <Ellipse.Fill>
-                                                            <SolidColorBrush Color="#d84646"/>
-                                                        </Ellipse.Fill>
-                                                    </Ellipse>
-                                                    <Label Text="{Binding GetProgressString}" FontSize="16" HorizontalOptions="End"
-                                                           TextColor="#959595" FontFamily="Jost"/>
+                    <StackLayout>
+                        <StackLayout x:Name="releasedEmptyView" AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0,0,1,1" 
+                                     VerticalOptions="CenterAndExpand" IsVisible="{Binding ReleasingIsEmpty}">
+                            <Image Source="{src:ImageResource al_utils_app.Images.none.png}" />
+                            <Label Text="Nothing here..." TextColor="black" HorizontalTextAlignment="Center"
+                                   FontFamily="Jost" FontSize="15"/>
+                        </StackLayout>
+                        <FlexLayout AlignContent="Start" Wrap="Wrap" x:Name="releasedGrid"
+                                Direction="Row" Padding="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <multigestureviewplugin:MultiGestureView VibrateOnTap="false" VibrateOnLongPress="true"
+                                        Margin="8" HeightRequest="320" WidthRequest="200"
+                                        LongPressedCommand="{Binding Path=BindingContext.LongPressCommand, Source={x:Reference releasedGrid}}"
+                                        LongPressedCommandParameter="{Binding .}"
+                                        TappedCommand="{Binding Path=BindingContext.TapCommand, Source={x:Reference releasedGrid}}"
+                                        TappedCommandParameter="{Binding .}">
+                                        <Frame Padding="0" CornerRadius="8">
+                                            <AbsoluteLayout>
+                                                <!--cover image-->
+                                                <Image Source="{Binding Details.CoverImage.ExtraLarge}" Aspect="AspectFill"
+                                                       AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"/>
+                                                
+                                                <!--gradient-->
+                                                <Frame AbsoluteLayout.LayoutBounds="0,0,1,1.01" AbsoluteLayout.LayoutFlags="All">
+                                                    <Frame.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="Transparent" Offset="0"/>
+                                                            <GradientStop Color="Transparent" Offset="0"/>
+                                                            <GradientStop Color="Transparent" Offset="0"/>
+                                                            <GradientStop Color="#90151515" Offset="0"/>
+                                                            <GradientStop Color="#151515" Offset="0"/>
+                                                        </LinearGradientBrush>
+                                                    </Frame.Background>
+                                                </Frame>
+                                                <StackLayout Orientation="Vertical" VerticalOptions="End" Padding="17"
+                                                             AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"> <!--details-->
+                                                    <Label Text="{Binding Details.Title.GetTitle}" FontSize="18" TextColor="White" FontFamily="Jost" 
+                                                           LineBreakMode="TailTruncation" MaxLines="2"/> <!--title-->
+                                                    <StackLayout Orientation="Horizontal" Spacing="0">
+                                                        <Label Text="{Binding Details.GetNextEpisodeString}" FontSize="16" HorizontalOptions="StartAndExpand"
+                                                               TextColor="White" FontFamily="Jost"/>
+                                                        <Ellipse HorizontalOptions="End" VerticalOptions="Center"
+                                                                 Margin="5" HeightRequest="12" WidthRequest="12"
+                                                                 IsVisible="{Binding IsBehindProgress}">
+                                                            <Ellipse.Fill>
+                                                                <SolidColorBrush Color="#d84646"/>
+                                                            </Ellipse.Fill>
+                                                        </Ellipse>
+                                                        <Label Text="{Binding GetProgressString}" FontSize="16" HorizontalOptions="End"
+                                                               TextColor="#959595" FontFamily="Jost"/>
+                                                    </StackLayout>
                                                 </StackLayout>
-                                            </StackLayout>
-                                        </AbsoluteLayout>
-                                    </Frame>
-                                </multigestureviewplugin:MultiGestureView>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                                            </AbsoluteLayout>
+                                        </Frame>
+                                    </multigestureviewplugin:MultiGestureView>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </StackLayout>
                 </ScrollView>
             </RefreshView>
         </StackLayout>
@@ -156,58 +165,66 @@
                      Command="{Binding RefreshCommand}">
                      -->
                 <ScrollView>
-                    <FlexLayout AlignContent="Start" Wrap="Wrap" x:Name="notYetReleasedGrid"
-                        Direction="Row" Padding="8">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate>
-                                <multigestureviewplugin:MultiGestureView VibrateOnTap="false" VibrateOnLongPress="true"
-                                    Margin="8" HeightRequest="320" WidthRequest="200"
-                                    LongPressedCommand="{Binding Path=BindingContext.LongPressCommand, Source={x:Reference notYetReleasedGrid}}"
-                                    LongPressedCommandParameter="{Binding .}"
-                                    TappedCommand="{Binding Path=BindingContext.TapCommand, Source={x:Reference notYetReleasedGrid}}"
-                                    TappedCommandParameter="{Binding .}">
-                                    <Frame Padding="0" CornerRadius="8">
-                                        <AbsoluteLayout>
-                                            <!--cover image-->
-                                            <Image Source="{Binding Details.CoverImage.ExtraLarge}" Aspect="AspectFill"
-                                                   AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"/>
-                                            
-                                            <!--gradient-->
-                                            <Frame AbsoluteLayout.LayoutBounds="0,0,1,1.01" AbsoluteLayout.LayoutFlags="All">
-                                                <Frame.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="Transparent" Offset="0"/>
-                                                        <GradientStop Color="Transparent" Offset="0"/>
-                                                        <GradientStop Color="Transparent" Offset="0"/>
-                                                        <GradientStop Color="#90151515" Offset="0"/>
-                                                        <GradientStop Color="#151515" Offset="0"/>
-                                                    </LinearGradientBrush>
-                                                </Frame.Background>
-                                            </Frame>
-                                            <StackLayout Orientation="Vertical" VerticalOptions="End" Padding="17"
-                                                         AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"> <!--details-->
-                                                <Label Text="{Binding Details.Title.GetTitle}" FontSize="18" TextColor="White" FontFamily="Jost" 
-                                                       LineBreakMode="TailTruncation" MaxLines="2"/> <!--title-->
-                                                <StackLayout Orientation="Horizontal" Spacing="0">
-                                                    <Label Text="{Binding Details.GetNextEpisodeString}" FontSize="16" HorizontalOptions="StartAndExpand"
-                                                           TextColor="White" FontFamily="Jost"/>
-                                                    <Ellipse HorizontalOptions="End" VerticalOptions="Center"
-                                                             Margin="5" HeightRequest="12" WidthRequest="12"
-                                                             IsVisible="{Binding IsBehindProgress}">
-                                                        <Ellipse.Fill>
-                                                            <SolidColorBrush Color="#d84646"/>
-                                                        </Ellipse.Fill>
-                                                    </Ellipse>
-                                                    <Label Text="{Binding GetProgressString}" FontSize="16" HorizontalOptions="End"
-                                                           TextColor="#959595" FontFamily="Jost"/>
+                    <StackLayout>
+                        <StackLayout x:Name="notYetReleasedEmptyView" AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0,0,1,1" 
+                                     VerticalOptions="CenterAndExpand" IsVisible="{Binding NotYetReleasedIsEmpty}">
+                            <Image Source="{src:ImageResource al_utils_app.Images.none1.png}" />
+                            <Label Text="Nothing here..." TextColor="black" HorizontalTextAlignment="Center"
+                                   FontFamily="Jost" FontSize="15"/>
+                        </StackLayout>
+                        <FlexLayout AlignContent="Start" Wrap="Wrap" x:Name="notYetReleasedGrid"
+                            Direction="Row" Padding="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <multigestureviewplugin:MultiGestureView VibrateOnTap="false" VibrateOnLongPress="true"
+                                        Margin="8" HeightRequest="320" WidthRequest="200"
+                                        LongPressedCommand="{Binding Path=BindingContext.LongPressCommand, Source={x:Reference notYetReleasedGrid}}"
+                                        LongPressedCommandParameter="{Binding .}"
+                                        TappedCommand="{Binding Path=BindingContext.TapCommand, Source={x:Reference notYetReleasedGrid}}"
+                                        TappedCommandParameter="{Binding .}">
+                                        <Frame Padding="0" CornerRadius="8">
+                                            <AbsoluteLayout>
+                                                <!--cover image-->
+                                                <Image Source="{Binding Details.CoverImage.ExtraLarge}" Aspect="AspectFill"
+                                                       AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"/>
+                                                
+                                                <!--gradient-->
+                                                <Frame AbsoluteLayout.LayoutBounds="0,0,1,1.01" AbsoluteLayout.LayoutFlags="All">
+                                                    <Frame.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="Transparent" Offset="0"/>
+                                                            <GradientStop Color="Transparent" Offset="0"/>
+                                                            <GradientStop Color="Transparent" Offset="0"/>
+                                                            <GradientStop Color="#90151515" Offset="0"/>
+                                                            <GradientStop Color="#151515" Offset="0"/>
+                                                        </LinearGradientBrush>
+                                                    </Frame.Background>
+                                                </Frame>
+                                                <StackLayout Orientation="Vertical" VerticalOptions="End" Padding="17"
+                                                             AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All"> <!--details-->
+                                                    <Label Text="{Binding Details.Title.GetTitle}" FontSize="18" TextColor="White" FontFamily="Jost" 
+                                                           LineBreakMode="TailTruncation" MaxLines="2"/> <!--title-->
+                                                    <StackLayout Orientation="Horizontal" Spacing="0">
+                                                        <Label Text="{Binding Details.GetNextEpisodeString}" FontSize="16" HorizontalOptions="StartAndExpand"
+                                                               TextColor="White" FontFamily="Jost"/>
+                                                        <Ellipse HorizontalOptions="End" VerticalOptions="Center"
+                                                                 Margin="5" HeightRequest="12" WidthRequest="12"
+                                                                 IsVisible="{Binding IsBehindProgress}">
+                                                            <Ellipse.Fill>
+                                                                <SolidColorBrush Color="#d84646"/>
+                                                            </Ellipse.Fill>
+                                                        </Ellipse>
+                                                        <Label Text="{Binding GetProgressString}" FontSize="16" HorizontalOptions="End"
+                                                               TextColor="#959595" FontFamily="Jost"/>
+                                                    </StackLayout>
                                                 </StackLayout>
-                                            </StackLayout>
-                                        </AbsoluteLayout>
-                                    </Frame>
-                                </multigestureviewplugin:MultiGestureView>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                                            </AbsoluteLayout>
+                                        </Frame>
+                                    </multigestureviewplugin:MultiGestureView>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </StackLayout>
                 </ScrollView>
             </RefreshView>
         </StackLayout>
