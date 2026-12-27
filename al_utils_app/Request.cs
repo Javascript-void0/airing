@@ -17,9 +17,9 @@ namespace al_utils_app
         public static readonly Dictionary<string, object> EMPTY_VARS = new Dictionary<string, object>();
 
         public static Dictionary<string, object> BuildVariables(
-            string userName=null, 
+            string? userName=null, 
             int? userId=null, 
-            string search=null,
+            string? search=null,
             int? mediaId=null)
         {
             Dictionary<string, object> variables = new Dictionary<string, object>();
@@ -34,7 +34,7 @@ namespace al_utils_app
             return variables;
         }
 
-        public static async Task<Response> RequestDataAsync(string query, Dictionary<string, object> variables, string testToken=null, bool needAuth=false)
+        public static async Task<Response?> RequestDataAsync(string query, Dictionary<string, object> variables, string? testToken=null, bool needAuth=false)
         {
             Dictionary<string, object> json = new Dictionary<string, object>();
 
@@ -66,7 +66,7 @@ namespace al_utils_app
 
             jsonString = await response.Content.ReadAsStringAsync();
 
-            Response data = JsonSerializer.Deserialize<Response>(jsonString);
+            Response? data = JsonSerializer.Deserialize<Response>(jsonString);
             return data;
         }
     }

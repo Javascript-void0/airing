@@ -155,7 +155,7 @@ namespace al_utils_app.ViewModels
                 user = new User(currentUser, userId);
             }
 
-            Response data = await Request.RequestDataAsync(airing_query, Request.BuildVariables(userName: user.Name));
+            Response? data = await Request.RequestDataAsync(airing_query, Request.BuildVariables(userName: user.Name));
 
             if (data == null)
                 return (new List<MediaListEntry>(), new List<Activity>(), user);
@@ -187,7 +187,7 @@ namespace al_utils_app.ViewModels
         deleted
     }}
 }}";
-            Response r = await Request.RequestDataAsync(query, Request.EMPTY_VARS, needAuth: true);
+            Response? r = await Request.RequestDataAsync(query, Request.EMPTY_VARS, needAuth: true);
             if (r != null)
             {
                 var isDeleted = r.Data.DeleteActivity.Deleted;

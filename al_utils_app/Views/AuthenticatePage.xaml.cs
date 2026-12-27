@@ -52,7 +52,7 @@ namespace al_utils_app.Views
 ";
             var token = textbox.Text;
             // check authorized
-            Response r = await Request.RequestDataAsync(query, new Dictionary<string, object>(), testToken: token);
+            Response? r = await Request.RequestDataAsync(query, new Dictionary<string, object>(), testToken: token);
 
             if (r == null)
             {

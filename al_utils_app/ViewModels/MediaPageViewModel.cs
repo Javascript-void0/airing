@@ -191,7 +191,7 @@ namespace al_utils_app.ViewModels
   }}
 }}";
 
-        private async Task<MediaDetails> GetData(TypeEnum.Type type)
+        private async Task<MediaDetails?> GetData(TypeEnum.Type type)
         {
             string query;
             switch (type)
@@ -209,7 +209,7 @@ namespace al_utils_app.ViewModels
                     query = queryAnime;
                     break;
             }
-            Response data = await Request.RequestDataAsync(query, Request.BuildVariables(mediaId: mediaId));
+            Response? data = await Request.RequestDataAsync(query, Request.BuildVariables(mediaId: mediaId));
 
             if (data == null)
                 return null;
@@ -218,9 +218,9 @@ namespace al_utils_app.ViewModels
             return dict;
         }
 
-        private async Task<Character> GetCharacterData()
+        private async Task<Character?> GetCharacterData()
         {
-            Response data = await Request.RequestDataAsync(queryCharacter, Request.BuildVariables(mediaId: mediaId));
+            Response? data = await Request.RequestDataAsync(queryCharacter, Request.BuildVariables(mediaId: mediaId));
 
             if (data == null)
                 return null;
@@ -263,7 +263,7 @@ namespace al_utils_app.ViewModels
 
         public async Task FillData(TypeEnum.Type type)
         {
-            MediaDetails details = await GetData(type);
+            MediaDetails? details = await GetData(type);
                         
             if (details == null)
             {
@@ -353,7 +353,7 @@ namespace al_utils_app.ViewModels
 
         public async Task FillCharacterData()
         {
-            Character details = await GetCharacterData();
+            Character? details = await GetCharacterData();
 
             if (details == null) return;
 
