@@ -99,28 +99,46 @@ namespace al_utils_app.ViewModels
         {
             (List<MediaListEntry> mediaList, List<Activity> activityList, User loadedUser) = await GetData(user);
 
+            await UpdateReleasingList(mediaList);
+            await UpdateNotYetReleasedList(mediaList);
+            await UpdateActivityList(activityList);
+
+            ForUser = loadedUser.Name;
+        }
+
+        public async Task UpdateReleasingList(List<MediaListEntry>? mediaList = null)
+        {
+            if (mediaList == null)
+                (mediaList, _, _) = await GetData(user);
+
             ReleasingList = new ObservableCollection<MediaListEntry>(
                 mediaList.Where(x => x.Details.Status == "RELEASING")
                          .Where(x => x.Details.Airing != null)
                          .Where(x => !Hidden.IsHidden(x.Details.Id))
                          .ToList());
-
             ReleasingCount = ReleasingList.Count;
             ReleasingIsEmpty = ReleasingCount == 0;
+        }
 
+        public async Task UpdateNotYetReleasedList(List<MediaListEntry>? mediaList = null)
+        {
+            if (mediaList == null)
+                (mediaList, _, _) = await GetData(user);
 
             NotYetReleasedList = new ObservableCollection<MediaListEntry>(
                 mediaList.Where(x => x.Details.Status == "NOT_YET_RELEASED")
                          .Where(x => x.Details.Airing != null)
                          .Where(x => !Hidden.IsHidden(x.Details.Id))
                          .ToList());
-
             NotYetReleasedCount = NotYetReleasedList.Count;
             NotYetReleasedIsEmpty = NotYetReleasedCount == 0;
+        }
 
-
-            ActivityList = new ObservableCollection<Activity>(activityList.ToList());
-            ForUser = loadedUser.Name;
+        public async Task UpdateActivityList(List<Activity>? activityList = null)
+        {
+            if (activityList == null)
+                (_, activityList, _) = await GetData(user);
+            ActivityList = new ObservableCollection<Activity>(activityList);
         }
 
         public static async Task<(List<MediaListEntry>, List<Activity>, User)> GetData(User user = null)

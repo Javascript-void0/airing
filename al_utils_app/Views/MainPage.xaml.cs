@@ -46,17 +46,17 @@ namespace al_utils_app.Views
 
             ICommand refreshCommand = new Command(() =>
             {
-                //UpdateData(releasedGrid);
+                viewModel.UpdateReleasingList();
                 refreshView.IsRefreshing = false;
             });
             ICommand refreshCommand2 = new Command(() =>
             {
-                //UpdateData(notYetReleasedGrid);
+                viewModel.UpdateNotYetReleasedList();
                 refreshView2.IsRefreshing = false;
             });
             ICommand refreshCommand3 = new Command(() =>
             {
-                //UpdateData(notYetReleasedGrid);
+                viewModel.UpdateActivityList();
                 refreshView3.IsRefreshing = false;
             });
             refreshView.Command = refreshCommand;
