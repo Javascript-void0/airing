@@ -8,8 +8,8 @@ using System.Threading.Tasks;
 
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
-using al_utils_app;
 using System.Text.Json;
+using al_utils_app.ViewModels;
 
 namespace al_utils_app.Views
 {
@@ -17,7 +17,7 @@ namespace al_utils_app.Views
     public partial class SettingsPage : ContentPage
     {
         private ObservableCollection<MediaDetails> HiddenList { get; set; } = new ObservableCollection<MediaDetails>();
-        private MainPage home;
+        private MainPageViewModel viewModel;
 
         private string BuildQuery()
         {
@@ -40,9 +40,9 @@ namespace al_utils_app.Views
             return s + "}";
         }
 
-        public SettingsPage(MainPage home)
+        public SettingsPage(MainPageViewModel viewModel)
         {
-            this.home = home;
+            this.viewModel = viewModel;
             InitializeComponent();
             backIcon.Source = ImageSource.FromResource("al_utils_app.Images.arrow-left.png");
 
@@ -110,7 +110,7 @@ namespace al_utils_app.Views
             hiddenList.ItemsSource = HiddenList;
 
             // reload mainpage
-            //home.CreateCards(); // TODO: what is this?
+            viewModel.LoadData();
         }
 
         private async void logoutButton_Clicked(object sender, EventArgs e)

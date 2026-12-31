@@ -11,7 +11,7 @@ using Xamarin.Forms;
 
 namespace al_utils_app.ViewModels
 {
-    internal class MediaPageViewModel : ViewModel
+    internal class MediaPageViewModel : NotifyPropertyChanged
     {
 
         private int mediaId;

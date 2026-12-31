@@ -99,8 +99,12 @@
                             <Label Text="Nothing here..." TextColor="black" HorizontalTextAlignment="Center"
                                    FontFamily="Jost" FontSize="15"/>
                         </StackLayout>
-                        <FlexLayout AlignContent="Start" Wrap="Wrap" x:Name="releasedGrid"
-                                Direction="Row" Padding="8">
+                        <FlexLayout AlignContent="Start"
+                                    Wrap="Wrap"
+                                    x:Name="releasedGrid"
+                                    Direction="Row"
+                                    Padding="8"
+                                    BindableLayout.ItemsSource="{Binding ReleasingList}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <multigestureviewplugin:MultiGestureView VibrateOnTap="false" VibrateOnLongPress="true"
@@ -172,8 +176,12 @@
                             <Label Text="Nothing here..." TextColor="black" HorizontalTextAlignment="Center"
                                    FontFamily="Jost" FontSize="15"/>
                         </StackLayout>
-                        <FlexLayout AlignContent="Start" Wrap="Wrap" x:Name="notYetReleasedGrid"
-                            Direction="Row" Padding="8">
+                        <FlexLayout AlignContent="Start"
+                                Wrap="Wrap"
+                                x:Name="notYetReleasedGrid"
+                                Direction="Row"
+                                Padding="8"
+                                BindableLayout.ItemsSource="{Binding NotYetReleasedList}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <multigestureviewplugin:MultiGestureView VibrateOnTap="false" VibrateOnLongPress="true"
@@ -239,6 +247,7 @@
                          -->
                 <CollectionView x:Name="activityList" 
                                 RemainingItemsThreshold="5" 
+                                ItemsSource="{Binding ActivityList}"
                                 RemainingItemsThresholdReached="CollectionView_RemainingItemsThresholdReached">
                     <CollectionView.Header>
                         <StackLayout HeightRequest="20"/>

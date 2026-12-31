@@ -14,7 +14,7 @@ using Xamarin.Forms;
 
 namespace al_utils_app.ViewModels
 {
-    internal class MainPageViewModel : ViewModel
+    public class MainPageViewModel : NotifyPropertyChanged
     {
 
         private static List<MediaListEntry> mediaList = new List<MediaListEntry>();
@@ -104,13 +104,21 @@ namespace al_utils_app.ViewModels
                          .Where(x => x.Details.Airing != null)
                          .Where(x => !Hidden.IsHidden(x.Details.Id))
                          .ToList());
+
+            ReleasingCount = ReleasingList.Count;
+            ReleasingIsEmpty = ReleasingCount == 0;
+
+
             NotYetReleasedList = new ObservableCollection<MediaListEntry>(
                 mediaList.Where(x => x.Details.Status == "NOT_YET_RELEASED")
                          .Where(x => x.Details.Airing != null)
                          .Where(x => !Hidden.IsHidden(x.Details.Id))
                          .ToList());
-            ReleasingIsEmpty = ReleasingList.Count == 0;
-            NotYetReleasedIsEmpty = NotYetReleasedList.Count == 0;
+
+            NotYetReleasedCount = NotYetReleasedList.Count;
+            NotYetReleasedIsEmpty = NotYetReleasedCount == 0;
+
+
             ActivityList = new ObservableCollection<Activity>(activityList.ToList());
             ForUser = loadedUser.Name;
         }
@@ -310,8 +318,16 @@ namespace al_utils_app.ViewModels
 
         public void HideMedia(MediaListEntry media)
         {
-            ReleasingList.Remove(media);
-            ReleasingCount = ReleasingList.Count;
+            if (ReleasingList.Remove(media))
+            {
+                ReleasingCount = ReleasingList.Count;
+                ReleasingIsEmpty = ReleasingList.Count == 0;
+            }
+            else if (NotYetReleasedList.Remove(media))
+            {
+                NotYetReleasedCount = NotYetReleasedList.Count;
+                NotYetReleasedIsEmpty = NotYetReleasedList.Count == 0;
+            }
         }
 
         public void DeleteActivity(Activity activity)

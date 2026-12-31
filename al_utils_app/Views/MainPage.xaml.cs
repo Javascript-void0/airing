@@ -34,7 +34,7 @@ namespace al_utils_app.Views
         // full schedule
 
 
-        private MainPageViewModel viewModel;
+        public MainPageViewModel viewModel;
         public MainPage(User user = null)
         {
             InitializeComponent();
@@ -89,9 +89,6 @@ namespace al_utils_app.Views
                     Hidden.Hide(media.Details.Id);
                     viewModel.HideMedia(media);
                     Hidden.SaveHiddenList();
-
-                    OnAppearing();
-
                     break;
             }
         }
@@ -111,10 +108,8 @@ namespace al_utils_app.Views
                 case "Delete Activity":
                     var isDeleted = viewModel.DeleteActivityMutation(activity).Result;
                     if (isDeleted)
-                    {
                         viewModel.DeleteActivity(activity);
-                        OnAppearing();
-                    }
+
                     break;
                 case "Open Activity in WebView":
                     await Navigation.PushAsync(new WebViewPage("https://anilist.co/activity/" + activity.Id));
@@ -125,24 +120,7 @@ namespace al_utils_app.Views
 
         protected override async void OnAppearing()
         {
-            await viewModel.OnAppearing();
-
-            // TODO: maybe update before appearing
-            if (viewModel.ReleasingCount != viewModel.ReleasingList.Count ||
-                BindableLayout.GetItemsSource(releasedGrid) == null)
-            {
-                viewModel.ReleasingCount = viewModel.ReleasingList.Count;
-                BindableLayout.SetItemsSource(releasedGrid, viewModel.ReleasingList);
-            }
-
-            if (viewModel.NotYetReleasedCount != viewModel.NotYetReleasedList.Count || 
-                BindableLayout.GetItemsSource(notYetReleasedGrid) == null)
-            {
-                viewModel.NotYetReleasedCount = viewModel.NotYetReleasedList.Count;
-                BindableLayout.SetItemsSource(notYetReleasedGrid, viewModel.NotYetReleasedList);
-            }
-
-            activityList.ItemsSource = viewModel.ActivityList;
+            base.OnAppearing();
         }
 
 
@@ -214,7 +192,7 @@ namespace al_utils_app.Views
                     await Navigation.PushAsync(new SearchPage());
                     break;
                 case "Settings":
-                    await Navigation.PushAsync(new SettingsPage(this));
+                    await Navigation.PushAsync(new SettingsPage(viewModel));
                     break;
             }
         }

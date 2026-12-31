@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class MediaListGroup
+    public class MediaListGroup
     {
         // for MediaListCollection - name is user's list status (Planning, Watching)
         [JsonPropertyName("name")]
