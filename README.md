@@ -1,6 +1,6 @@
 # Airing
 
-Minimal client for ![AniList](https://anilist.co) focused on tracking current and future airing shows. 
+Minimal client for [AniList](https://anilist.co) focused on tracking current and future airing shows. 
 
 * Built with Xamarin.Forms and C#
 * AniList API authentication for library and activity updates
