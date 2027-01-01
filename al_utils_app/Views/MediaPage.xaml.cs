@@ -52,6 +52,7 @@ namespace al_utils_app.Views
                     info.IsVisible = false;
                     characterInfo.IsVisible = true;
                     this.Children.Remove(charactersTab);
+                    fab.IsVisible = false;
                     break;
                 default:
                     viewModel.FillData(type);

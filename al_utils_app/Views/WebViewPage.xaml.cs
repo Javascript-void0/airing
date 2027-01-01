@@ -12,7 +12,7 @@ namespace al_utils_app.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class WebViewPage : ContentPage
     {
-        public WebViewPage(string url, string title=null)
+        public WebViewPage(string url, string? title=null, bool clear=false)
         {
 
             BindingContext = this;
@@ -24,6 +24,9 @@ namespace al_utils_app.Views
                 Title = url;
             else
                 Title = title;
+
+            if (clear)
+                DependencyService.Get<IClearWebViewData>()?.Clear();
         }
 
         private string url;

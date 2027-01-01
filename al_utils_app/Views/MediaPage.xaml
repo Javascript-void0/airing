@@ -31,7 +31,7 @@
 
         <StackLayout Spacing="0" BackgroundColor="#c6c3bb">
 
-            <AbsoluteLayout>
+            <AbsoluteLayout VerticalOptions="FillAndExpand">
 
                 <ScrollView Padding="0,0,0,100"
                             AbsoluteLayout.LayoutBounds="0,0,1,1"
@@ -252,7 +252,9 @@
                 
                 
                 <!-- floating action button -->
-                <Button Text="＋" BackgroundColor="{Binding CoverImageColor}"
+                <Button x:Name="fab"
+                        Text="＋" 
+                        BackgroundColor="{Binding CoverImageColor}"
                         FontSize="30"
                         FontFamily="Jost"
                         FontAttributes="Bold"

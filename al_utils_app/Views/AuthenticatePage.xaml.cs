@@ -20,7 +20,12 @@ namespace al_utils_app.Views
 
         private async void webViewButton_Clicked(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new WebViewPage("https://anilist.co/api/v2/oauth/authorize?client_id=28257&response_type=token", "Login to Anilist"));
+            await Navigation.PushAsync(
+                new WebViewPage(
+                    "https://anilist.co/api/v2/oauth/authorize?client_id=28257&response_type=token", 
+                    title: "Login to Anilist", 
+                    clear: true));
+
             receivedToken.IsVisible = true;
         }
 
@@ -52,7 +57,11 @@ namespace al_utils_app.Views
 ";
             var token = textbox.Text;
             // check authorized
-            Response? r = await Request.RequestDataAsync(query, new Dictionary<string, object>(), testToken: token);
+            Response? r = await Request.RequestDataAsync(
+                query, 
+                Request.EMPTY_VARS,
+                needAuth: true, 
+                testToken: token);
 
             if (r == null)
             {
@@ -72,7 +81,7 @@ namespace al_utils_app.Views
 
             // open mainpage as root
             var rootPage = Navigation.NavigationStack.ToList()[0];
-            Navigation.InsertPageBefore(new MainPage(user), rootPage);
+            Navigation.InsertPageBefore(new MainPage(), rootPage);
             await Navigation.PopToRootAsync();
 
         }

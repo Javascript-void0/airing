@@ -27,7 +27,9 @@
                 </StackLayout>
             </StackLayout>
 
-            <WebView Source="{Binding URL}" VerticalOptions="FillAndExpand"/>
+            <WebView x:Name="webview"
+                     Source="{Binding URL}" 
+                     VerticalOptions="FillAndExpand"/>
         </StackLayout>
     </ContentPage.Content>
 </ContentPage>
