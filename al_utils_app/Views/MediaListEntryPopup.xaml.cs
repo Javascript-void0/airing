@@ -77,7 +77,8 @@ namespace al_utils_app.Views
             viewModel.Score = viewModel.SelectedScore;
             viewModel.Status = viewModel.SelectedListStatus;
 
-            // todo: update main menu
+            // update main menu
+            await App.mainPageViewModel.LoadData();
 
             // close menu
             await PopupNavigation.Instance.PopAsync();
@@ -96,8 +97,9 @@ namespace al_utils_app.Views
                 Debug.WriteLine("Error: List Entry not deleted");
                 DependencyService.Get<IToast>().Show("Error: List Entry not deleted");
             }
-            
-            // todo: update main menu
+
+            // update main menu
+            await App.mainPageViewModel.LoadData();
             
             // close menu
             await PopupNavigation.Instance.PopAsync();

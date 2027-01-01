@@ -3,6 +3,7 @@ using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 using al_utils_app;
 using al_utils_app.Views;
+using al_utils_app.ViewModels;
 
 namespace al_utils_app
 {
@@ -10,6 +11,7 @@ namespace al_utils_app
     {
         public static int ScreenWidth;
         public static int ScreenHeight;
+        public static MainPageViewModel mainPageViewModel;
         public App()
         {
             InitializeComponent();

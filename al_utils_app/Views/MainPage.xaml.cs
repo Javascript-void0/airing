@@ -60,7 +60,8 @@ namespace al_utils_app.Views
             refreshView2.Command = refreshCommand2;
             refreshView3.Command = refreshCommand3;
 
-            viewModel = new MainPageViewModel(this, user);
+            App.mainPageViewModel = new MainPageViewModel(this, user);
+            viewModel = App.mainPageViewModel;
             BindingContext = viewModel;
             releasedGrid.BindingContext = viewModel;
             notYetReleasedGrid.BindingContext = viewModel;

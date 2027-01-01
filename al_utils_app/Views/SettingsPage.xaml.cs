@@ -98,7 +98,7 @@ namespace al_utils_app.Views
             await Navigation.PushAsync(new MediaPage(id, TypeEnum.Type.Anime));
         }
 
-        private void ImageButton_Clicked(object sender, EventArgs e)
+        private async void ImageButton_Clicked(object sender, EventArgs e)
         {
             // remove
             var id = (int)((ImageButton)sender).BindingContext;
@@ -110,7 +110,7 @@ namespace al_utils_app.Views
             hiddenList.ItemsSource = HiddenList;
 
             // reload mainpage
-            viewModel.LoadData();
+            await App.mainPageViewModel.LoadData();
         }
 
         private async void logoutButton_Clicked(object sender, EventArgs e)
