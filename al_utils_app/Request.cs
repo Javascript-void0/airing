@@ -17,12 +17,18 @@ namespace al_utils_app
         public static readonly Dictionary<string, object> EMPTY_VARS = new Dictionary<string, object>();
 
         public static Dictionary<string, object> BuildVariables(
+            int? id=null,
             string? userName=null, 
             int? userId=null, 
             string? search=null,
-            int? mediaId=null)
+            int? mediaId=null,
+            double? score=null,
+            int? progress=null,
+            string? status=null)
         {
             Dictionary<string, object> variables = new Dictionary<string, object>();
+            if (id != null)
+                variables.Add("id", id);
             if (userName != null)
                 variables.Add("userName", userName);
             if (userId != null)
@@ -31,6 +37,12 @@ namespace al_utils_app
                 variables.Add("search", search);
             if (mediaId != null)
                 variables.Add("mediaId", mediaId);
+            if (score != null)
+                variables.Add("score", score);
+            if (progress != null)
+                variables.Add("progress", progress);
+            if (status != null)
+                variables.Add("status", status);
             return variables;
         }
 

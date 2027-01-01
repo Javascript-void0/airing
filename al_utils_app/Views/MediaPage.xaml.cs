@@ -1,5 +1,7 @@
 ﻿using al_utils_app.Models;
 using al_utils_app.ViewModels;
+using Rg.Plugins.Popup.Exceptions;
+using Rg.Plugins.Popup.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -18,6 +20,7 @@ namespace al_utils_app.Views
     {
         private int mediaId;
         private MediaPageViewModel viewModel;
+        private MediaListEntryPopup mediaListEntryPopup;
 
         internal MediaPage(int mediaId, TypeEnum.Type type)
         {
@@ -25,6 +28,8 @@ namespace al_utils_app.Views
             InitializeComponent();
             viewModel = new MediaPageViewModel(mediaId);
             BindingContext = viewModel;
+
+            mediaListEntryPopup = new MediaListEntryPopup(viewModel);
 
             backIcon.Source = ImageSource.FromResource("al_utils_app.Images.arrow-left.png");
             menuIcon.Source = ImageSource.FromResource("al_utils_app.Images.menu.png");
@@ -97,6 +102,19 @@ namespace al_utils_app.Views
                 case "Open in WebView":
                     await Navigation.PushAsync(new WebViewPage(viewModel.SiteUrl));
                     break;
+            }
+        }
+
+        private async void Button_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                //Navigation.PushAsync(new MediaListEntryPopup(viewModel)); // hot reload page
+                await PopupNavigation.Instance.PushAsync(mediaListEntryPopup);
+            }
+            catch (RGPageInvalidException ex)
+            {
+                Debug.WriteLine(ex);
             }
         }
     }

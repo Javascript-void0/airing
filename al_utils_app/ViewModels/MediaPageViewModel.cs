@@ -11,10 +11,14 @@ using Xamarin.Forms;
 
 namespace al_utils_app.ViewModels
 {
-    internal class MediaPageViewModel : NotifyPropertyChanged
+    public class MediaPageViewModel : NotifyPropertyChanged
     {
 
-        private int mediaId;
+        public List<string> Statuses { get; } = new List<string>()
+        {
+            "CURRENT", "PLANNING", "COMPLETED", "DROPPED", "PAUSED", "REPEATING"
+        };
+        private int mediaId = 0;
         public MediaPageViewModel(int mediaId)
         {
             this.mediaId = mediaId;
@@ -92,6 +96,12 @@ namespace al_utils_app.ViewModels
         }}
       }}
     }}
+    mediaListEntry {{
+      id
+      status
+      score
+      progress
+    }}
   }}
 }}";
 
@@ -165,6 +175,11 @@ namespace al_utils_app.ViewModels
         }}
       }}
     }}
+    mediaListEntry {{
+      status
+      score
+      progress
+    }}
   }}
 }}";
 
@@ -210,22 +225,28 @@ namespace al_utils_app.ViewModels
         private async Task<MediaDetails?> GetData(TypeEnum.Type type)
         {
             string query;
+            bool needAuth;
             switch (type)
             {
                 case TypeEnum.Type.Anime:
                     query = queryAnime;
+                    needAuth = true;
                     break;
                 case TypeEnum.Type.Manga:
                     query = queryManga;
+                    needAuth = true;
                     break;
                 case TypeEnum.Type.Character:
                     query = queryCharacter;
+                    needAuth = false;
                     break;
                 default:
                     query = queryAnime;
+                    needAuth = false;
                     break;
             }
-            Response? data = await Request.RequestDataAsync(query, Request.BuildVariables(mediaId: mediaId));
+
+            Response? data = await Request.RequestDataAsync(query, Request.BuildVariables(mediaId: mediaId), needAuth: needAuth);
 
             if (data == null)
                 return null;
@@ -350,29 +371,33 @@ namespace al_utils_app.ViewModels
 
             // create genres
             foreach (var genre in details.Genres)
-            {
-                //AddTag(genre, "genreFrame");
                 Tags.Add(new TagItem { Text = genre, IsGenre = true });
-            }
 
             // create tags
             foreach (var tag in details.Tags)
-            {
-                //AddTag("" + tag.Name + " " + tag.Rank + "%", "tagFrame");
                 Tags.Add(new TagItem { Text = "" + tag.Name + " " + tag.Rank + "%", IsGenre = false });
-            }
 
             // relations list
             RelatedMediaList = new ObservableCollection<MediaEdge>(details.Relations.Edge);
             RelatedCharacterList = new ObservableCollection<MediaEdge>(details.Characters.Edge);
+
+
+            // if in user's library, add progress
+            if (details.MediaListEntry != null)
+            {
+                Progress = details.MediaListEntry.Progress;
+                Score = details.MediaListEntry.Score;
+                ListStatus = details.MediaListEntry.Status;
+                SelectedProgress = Progress;
+                SelectedScore = Score;
+                SelectedListStatus = ListStatus;
+                MediaListEntryId = details.MediaListEntry.Id;
+            }
         }
 
         public async Task FillCharacterData()
         {
             Character? details = await GetCharacterData();
-
-            Debug.WriteLine(details.Media);
-            Debug.WriteLine(details.Media.Edge.Count);
 
             if (details == null) return;
 
@@ -387,8 +412,6 @@ namespace al_utils_app.ViewModels
             Gender = details.Gender;
             DateOfBirth = details.DateOfBirth.ToString();
             BloodType = details.BloodType;
-
-            Debug.WriteLine(details.Media.Edge.Count);
 
             RelatedMediaList = new ObservableCollection<MediaEdge>(details.Media.Edge);
         }
@@ -506,7 +529,7 @@ namespace al_utils_app.ViewModels
             }
         }
 
-        private int id;
+        private int id = 0;
         public int Id
         {
             get { return id; }
@@ -701,6 +724,83 @@ namespace al_utils_app.ViewModels
             {
                 bloodType = value;
                 OnPropertyChanged(nameof(BloodType));
+            }
+        }
+
+        private string? listStatus;
+        public string? ListStatus
+        {
+            get { return listStatus; }
+            set
+            {
+                listStatus = value;
+                OnPropertyChanged(nameof(ListStatus));
+            }
+        }
+
+        private string? selectedListStatus;
+        public string? SelectedListStatus
+        {
+            get { return selectedListStatus; }
+            set
+            {
+                selectedListStatus = value;
+                OnPropertyChanged(nameof(SelectedListStatus));
+            }
+        }
+
+        private int progress = 0;
+        public int Progress
+        {
+            get { return progress; }
+            set
+            {
+                progress = value;
+                OnPropertyChanged(nameof(Progress));
+            }
+        }
+        private int selectedProgress = 0;
+        public int SelectedProgress
+        {
+            get { return selectedProgress; }
+            set
+            {
+                selectedProgress = value;
+                OnPropertyChanged(nameof(SelectedProgress));
+            }
+        }
+
+
+        private double score = 0;
+        public double Score
+        {
+            get { return score; }
+            set
+            {
+                score = value;
+                OnPropertyChanged(nameof(Score));
+            }
+        }
+
+        private double selectedScore = 0;
+        public double SelectedScore
+        {
+            get { return selectedScore; }
+            set
+            {
+                selectedScore = value;
+                OnPropertyChanged(nameof(SelectedScore));
+            }
+        }
+
+        private int? mediaListEntryId = 0;
+        public int? MediaListEntryId
+        {
+            get { return mediaListEntryId; }
+            set
+            {
+                mediaListEntryId = value;
+                OnPropertyChanged(nameof(MediaListEntryId));
             }
         }
     }

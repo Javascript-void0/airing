@@ -12,7 +12,6 @@ namespace al_utils_app.Models
         //[JsonPropertyName("page0")]
         [JsonExtensionData]
         public Dictionary<string, object> Pages { get; set; }
-        //public ResponsePage Page { get; set; }
         [JsonPropertyName("Page")] // single page
         public ResponsePage Page { get; set; }
 
@@ -28,10 +27,19 @@ namespace al_utils_app.Models
 
         [JsonPropertyName("Viewer")]
         public Viewer Viewer { get; set; }
+
         [JsonPropertyName("DeleteActivity")]
-        public DeleteActivity DeleteActivity { get; set; }
+        public DeleteMutation DeleteActivity { get; set; }
+
+        [JsonPropertyName("DeleteMediaListEntry")]
+        public DeleteMutation DeleteMediaListEntry { get; set; }
+
+        [JsonPropertyName("SaveMediaListEntry")]
+        public MutationId SaveMediaListEntry { get; set; }
+
         [JsonPropertyName("Character")]
         public Character Character { get; set; }
+
         [JsonPropertyName("MediaListCollection")]
         public MediaListCollection MediaListCollection { get; set; }
     }

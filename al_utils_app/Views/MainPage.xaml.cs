@@ -29,9 +29,6 @@ namespace al_utils_app.Views
         private string currentUser = Preferences.Get("currentUser", "");
         private int userId = Preferences.Get("userId", -1);
 
-        // todo:
-        // completed but current
-        // full schedule
 
 
         public MainPageViewModel viewModel;

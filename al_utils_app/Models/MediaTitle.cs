@@ -6,11 +6,11 @@ namespace al_utils_app.Models
     public class MediaTitle
     {
         [JsonPropertyName("english")]
-        public string English { get; set; }
+        public string? English { get; set; }
         [JsonPropertyName("romaji")]
-        public string Romaji { get; set; }
+        public string? Romaji { get; set; }
         [JsonPropertyName("native")]
-        public string Native { get; set; }
+        public string? Native { get; set; }
 
         public string GetTitle
         {
@@ -18,7 +18,7 @@ namespace al_utils_app.Models
             {
                 if (!string.IsNullOrEmpty(English) && !string.IsNullOrWhiteSpace(English)) return English;
                 if (!string.IsNullOrEmpty(Romaji) && !string.IsNullOrWhiteSpace(Romaji)) return Romaji;
-                return Native;
+                return Native ?? string.Empty;
             }
         }
     }

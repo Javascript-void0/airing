@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<pages:PopupPage 
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Rg.Plugins.Popup.Pages;assembly=Rg.Plugins.Popup"
+    xmlns:animations="clr-namespace:Rg.Plugins.Popup.Animations;assembly=Rg.Plugins.Popup"
+    x:Class="al_utils_app.Views.MediaListEntryPopup">
+    <!--You can use any elements here which are extended from Xamarin.Forms.View-->
+    <pages:PopupPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Label" Class="header">
+                <Setter Property="FontFamily" Value="Jost"/>
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="TextColor" Value="Gray"/>
+            </Style>
+
+            <Style TargetType="Label" Class="value">
+                <Setter Property="FontFamily" Value="Jost"/>
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="TextColor" Value="White"/>
+            </Style>
+
+            <Style TargetType="Label" Class="button">
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="TextColor" Value="White"/>
+            </Style>
+        </ResourceDictionary>
+    </pages:PopupPage.Resources>
+    <StackLayout 
+        Padding="30,45"
+        WidthRequest="275"
+        Background="#3c3836"
+        VerticalOptions="Center" 
+        HorizontalOptions="Center">
+        <Label x:Name="heading" Text="Edit Library Entry" 
+               FontSize="25" FontAttributes="Bold" FontFamily="Jost"/>
+
+        <Label Text="Status: " StyleClass="header"/>
+        <Picker ItemsSource="{Binding Statuses}" 
+                SelectedItem="{Binding SelectedListStatus}" 
+                FontFamily="Jost" 
+                FontSize="20" 
+                Margin="0"/>
+
+        <StackLayout Orientation="Horizontal" Margin="0,15,0,0">
+            <Label Text="Progress: " StyleClass="header"/>
+            <Label Text="{Binding SelectedProgress}" StyleClass="value" HorizontalOptions="EndAndExpand"/>
+        </StackLayout>
+        <Stepper Minimum="0"
+                 Maximum="{Binding Episodes}"
+                 Value="{Binding SelectedProgress}"
+                 HorizontalOptions="Center"/>
+
+        <StackLayout Orientation="Horizontal" Margin="0,15,0,0">
+            <Label Text="Score: " StyleClass="header"/>
+            <Label Text="{Binding SelectedScore}"
+                   HorizontalOptions="EndAndExpand"
+                   StyleClass="value"/>
+        </StackLayout>
+        <Slider x:Name="scoreSlider" 
+                Margin="0,10,0,0"
+                Minimum="0" 
+                Maximum="10" 
+                ThumbColor="{Binding CoverImageColor}"
+                Value="{Binding SelectedScore}" 
+                ValueChanged="Slider_ValueChanged"/>
+
+        <StackLayout Orientation="Horizontal" Margin="0,30,0,0" Spacing="10">
+            <Button x:Name="deleteButton"
+                    Text="Delete"
+                    StyleClass="button" 
+                    Background="Gray" 
+                    Clicked="deleteButton_Clicked"
+                    HorizontalOptions="FillAndExpand"/>
+            <Button x:Name="saveButton"
+                    Text="Save" 
+                    BackgroundColor="{Binding CoverImageColor}" 
+                    StyleClass="button" 
+                    Clicked="saveButton_Clicked"
+                    HorizontalOptions="FillAndExpand"/>
+        </StackLayout>
+
+    </StackLayout>
+</pages:PopupPage>

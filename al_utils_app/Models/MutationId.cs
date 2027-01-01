@@ -5,9 +5,9 @@ using System.Text.Json.Serialization;
 
 namespace al_utils_app.Models
 {
-    internal class DeleteActivity
+    internal class MutationId
     {
-        [JsonPropertyName("deleted")]
-        public bool Deleted { get; set; }
+        [JsonPropertyName("id")]
+        public int Id { get; set; }
     }
 }

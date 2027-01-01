@@ -30,228 +30,239 @@
     <ContentPage Title="Overview">
 
         <StackLayout Spacing="0" BackgroundColor="#c6c3bb">
-      
-            <ScrollView Padding="0,0,0,100">
-    
-                <StackLayout>
-    
-                    <AbsoluteLayout>
-                        <Image x:Name="banner" 
-                            Source="{Binding BannerImageURL}"
-                            Aspect="AspectFill"
-                            BackgroundColor="{Binding BannerBackgroundColor}" 
-                            AbsoluteLayout.LayoutBounds="0,0,1,225"
-                            AbsoluteLayout.LayoutFlags="WidthProportional"/>
-                        <Frame BackgroundColor="#000" 
-                               Opacity="0.45"
-                               AbsoluteLayout.LayoutBounds="0,0,1,225"
-                               AbsoluteLayout.LayoutFlags="WidthProportional"
-                               CornerRadius="0"/>
 
-                        <StackLayout Orientation="Horizontal"
-                                     AbsoluteLayout.LayoutFlags="WidthProportional"
-                                     AbsoluteLayout.LayoutBounds="0,25,1,30">
-                            <ImageButton x:Name="backIcon" 
-                                         Aspect="AspectFit" 
-                                         BackgroundColor="Transparent" 
-                                         CornerRadius="10" 
-                                         Margin="25,0,0,0"
-                                         HorizontalOptions="Start"
-                                         Clicked="backIcon_Clicked"/>
-                            <BoxView HorizontalOptions="FillAndExpand"
-                                     BackgroundColor="Transparent"/>
-                            <ImageButton x:Name="menuIcon" 
-                                         Aspect="AspectFit" 
-                                         BackgroundColor="Transparent" 
-                                         CornerRadius="10" 
-                                         Margin="0,0,25,0"
-                                         HorizontalOptions="End"
-                                         Clicked="menuIcon_Clicked"/>
-                        </StackLayout>
+            <AbsoluteLayout>
 
-                        <StackLayout AbsoluteLayout.LayoutBounds="0,70,1,180"
-                                    AbsoluteLayout.LayoutFlags="WidthProportional,XProportional"
-                                    Margin="15,0"
+                <ScrollView Padding="0,0,0,100"
+                            AbsoluteLayout.LayoutBounds="0,0,1,1"
+                            AbsoluteLayout.LayoutFlags="All">
+    
+                    <StackLayout>
+        
+                        <AbsoluteLayout>
+                            <Image x:Name="banner" 
+                                Source="{Binding BannerImageURL}"
+                                Aspect="AspectFill"
+                                BackgroundColor="{Binding BannerBackgroundColor}" 
+                                AbsoluteLayout.LayoutBounds="0,0,1,225"
+                                AbsoluteLayout.LayoutFlags="WidthProportional"/>
+                            <Frame BackgroundColor="#000" 
+                                   Opacity="0.45"
+                                   AbsoluteLayout.LayoutBounds="0,0,1,225"
+                                   AbsoluteLayout.LayoutFlags="WidthProportional"
+                                   CornerRadius="0"/>
+
+                            <StackLayout Orientation="Horizontal"
+                                         AbsoluteLayout.LayoutFlags="WidthProportional"
+                                         AbsoluteLayout.LayoutBounds="0,25,1,30">
+                                <ImageButton x:Name="backIcon" 
+                                             Aspect="AspectFit" 
+                                             BackgroundColor="Transparent" 
+                                             CornerRadius="10" 
+                                             Margin="25,0,0,0"
+                                             HorizontalOptions="Start"
+                                             Clicked="backIcon_Clicked"/>
+                                <BoxView HorizontalOptions="FillAndExpand"
+                                         BackgroundColor="Transparent"/>
+                                <ImageButton x:Name="menuIcon" 
+                                             Aspect="AspectFit" 
+                                             BackgroundColor="Transparent" 
+                                             CornerRadius="10" 
+                                             Margin="0,0,25,0"
+                                             HorizontalOptions="End"
+                                             Clicked="menuIcon_Clicked"/>
+                            </StackLayout>
+
+                            <StackLayout AbsoluteLayout.LayoutBounds="0,70,1,180"
+                                        AbsoluteLayout.LayoutFlags="WidthProportional,XProportional"
+                                        Margin="15,0"
+                                        Orientation="Horizontal">
+                                <Frame CornerRadius="10"
+                                    Padding="0">
+                                    <ImageButton x:Name="cover" 
+                                                Source="{Binding CoverImageURL}"
+                                                Aspect="AspectFill"
+                                                BackgroundColor="#181716"
+                                                WidthRequest="125"
+                                                Clicked="cover_Clicked"/>
+                                </Frame>
+                                <Label x:Name="titleLabel"
+                                    Text="{Binding Title}"
+                                    TextColor="White"
+                                    VerticalOptions="End"
+                                    FontSize="25"
+                                    FontFamily="Jost"
+                                    Margin="5,0,0,35"
+                                    LineHeight="0.75">
+                                    <Label.GestureRecognizers>
+                                        <!-- copy title to clipboard -->
+                                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </StackLayout>
+
+                        </AbsoluteLayout>
+        
+                            <Label x:Name="descriptionLabel" 
+                                Margin="15,10,15,0"
+                                Padding="10,5"
+                                FormattedText="{Binding Description}"
+                                Background="#262524"
+                                TextColor="White"
+                                FontSize="15"
+                                FontFamily="Jost"/>
+        
+                        <StackLayout x:Name="stats"
+                                    BackgroundColor="#262524"
+                                    HeightRequest="65"
+                                    Margin="15,10,15,0"
+                                    Padding="35,15,35,0"
                                     Orientation="Horizontal">
-                            <Frame CornerRadius="10"
-                                Padding="0">
-                                <ImageButton x:Name="cover" 
-                                            Source="{Binding CoverImageURL}"
-                                            Aspect="AspectFill"
-                                            BackgroundColor="#181716"
-                                            WidthRequest="125"
-                                            Clicked="cover_Clicked"/>
-                            </Frame>
-                            <Label x:Name="titleLabel"
-                                Text="{Binding Title}"
-                                TextColor="White"
-                                VerticalOptions="End"
-                                FontSize="25"
-                                FontFamily="Jost"
-                                Margin="5,0,0,35"
-                                LineHeight="0.75">
-                                <Label.GestureRecognizers>
-                                    <!-- copy title to clipboard -->
-                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
-                                </Label.GestureRecognizers>
-                            </Label>
+                            <StackLayout HorizontalOptions="FillAndExpand">
+                                <Label Text="favorites"
+                                    HorizontalOptions="CenterAndExpand"
+                                    FontFamily="Jost"/>
+                                <Label x:Name="favoritesLabel" Text="{Binding Favorites}" 
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="White"
+                                    FontSize="18"
+                                    FontFamily="Jost"/>
+                            </StackLayout>
+                            <StackLayout HorizontalOptions="FillAndExpand">
+                                <Label Text="popularity"
+                                    HorizontalOptions="CenterAndExpand"
+                                    FontFamily="Jost"/>
+                                <Label x:Name="popularityLabel" Text="{Binding Popularity}" 
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="White"
+                                    FontSize="18"
+                                    FontFamily="Jost"/>
+                            </StackLayout>
+                            <StackLayout HorizontalOptions="FillAndExpand">
+                                <Label Text="avg score"
+                                    HorizontalOptions="CenterAndExpand"
+                                    FontFamily="Jost"/>
+                                <Label x:Name="averageScoreLabel" Text="{Binding AverageScore}" 
+                                    HorizontalTextAlignment="Center"
+                                    TextColor="White"
+                                    FontSize="18"
+                                    FontFamily="Jost"/>
+                            </StackLayout>
+                        </StackLayout>
+        
+                        <StackLayout x:Name="info"
+                                    BackgroundColor="#262524"
+                                    Margin="15,10,15,0"
+                                    Padding="10,5">
+        
+                            <Label Text="{Binding Origin, StringFormat='Origin: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding Id, StringFormat='ID: {0}'}" 
+                                StyleClass="info"/>
+        
+                            <BoxView StyleClass="hr"/>
+        
+                            <Label Text="{Binding StartDate, StringFormat='Start Date: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding EndDate, StringFormat='End Date: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding Season, StringFormat='Season: {0}'}" x:Name="animeSeason"
+                                StyleClass="info"/>
+                            <Label Text="{Binding Format, StringFormat='Format: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding Status, StringFormat='Status: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding Episodes, StringFormat='Episodes: {0}'}" x:Name="animeEpisodes"
+                                StyleClass="info"/>
+                            <Label Text="{Binding Duration, StringFormat='Duration: {0} mins'}" x:Name="animeDuration"
+                                StyleClass="info"/>
+        
+                            <BoxView StyleClass="hr" x:Name="mangaDiv"/>
+
+                            <Label Text="{Binding Chapters, StringFormat='Chapters: {0}'}"  x:Name="mangaChapter"
+                                StyleClass="info"/>
+                            <Label Text="{Binding Volumes, StringFormat='Volumes: {0}'}"  x:Name="mangaVolumes"
+                                StyleClass="info"/>
+                            
+                            <BoxView StyleClass="hr"/>
+        
+                            <Label Text="{Binding TitleRomaji, StringFormat='Title Romaji: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding TitleEnglish, StringFormat='Title English: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding TitleNative, StringFormat='Title Native: {0}'}" 
+                                StyleClass="info"/>
+        
                         </StackLayout>
 
-                    </AbsoluteLayout>
-    
-                        <Label x:Name="descriptionLabel" 
-                            Margin="15,10,15,0"
-                            Padding="10,5"
-                            FormattedText="{Binding Description}"
-                            Background="#262524"
-                            TextColor="White"
-                            FontSize="15"
-                            FontFamily="Jost"/>
-    
-                    <StackLayout x:Name="stats"
-                                BackgroundColor="#262524"
-                                HeightRequest="65"
-                                Margin="15,10,15,0"
-                                Padding="35,15,35,0"
-                                Orientation="Horizontal">
-                        <StackLayout HorizontalOptions="FillAndExpand">
-                            <Label Text="favorites"
-                                HorizontalOptions="CenterAndExpand"
-                                FontFamily="Jost"/>
-                            <Label x:Name="favoritesLabel" Text="{Binding Favorites}" 
-                                HorizontalTextAlignment="Center"
-                                TextColor="White"
-                                FontSize="18"
-                                FontFamily="Jost"/>
+                        <StackLayout x:Name="characterInfo" IsVisible="false"
+                                    BackgroundColor="#262524"
+                                    Margin="15,10,15,0"
+                                    Padding="10,5">
+        
+                            <Label Text="{Binding Id, StringFormat='ID: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding Age, StringFormat='Age: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding Gender, StringFormat='Gender: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding DateOfBirth, StringFormat='Birthday: {0}'}" 
+                                StyleClass="info"/>
+                            <Label Text="{Binding BloodType, StringFormat='Blood Type: {0}'}" 
+                                StyleClass="info"/>
+        
                         </StackLayout>
-                        <StackLayout HorizontalOptions="FillAndExpand">
-                            <Label Text="popularity"
-                                HorizontalOptions="CenterAndExpand"
-                                FontFamily="Jost"/>
-                            <Label x:Name="popularityLabel" Text="{Binding Popularity}" 
-                                HorizontalTextAlignment="Center"
-                                TextColor="White"
-                                FontSize="18"
-                                FontFamily="Jost"/>
+
+
+                        <!-- genres -->
+                        <StackLayout Margin="15,10,15,0" Padding="0">
+                            <FlexLayout Direction="Row"
+                                        AlignItems="Start"
+                                        JustifyContent="Start"
+                                        Wrap="Wrap"
+                                        BindableLayout.ItemsSource="{Binding Tags}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:TagItem">
+                                        <ContentView Padding="0,0,15,15" FlexLayout.Shrink="0">
+                                            <Frame BackgroundColor="#262524"
+                                                   Padding="20,10"
+                                                   HasShadow="False">
+                                                <Frame.Triggers>
+                                                    <DataTrigger TargetType="Frame"
+                                                                 Binding="{Binding IsGenre}"
+                                                                 Value="True">
+                                                        <Setter Property="BackgroundColor" Value="#3c3836"/>
+                                                    </DataTrigger>
+                                                </Frame.Triggers>
+                                                <Label Text="{Binding Text}" StyleClass="info"
+                                                       LineBreakMode="NoWrap"
+                                                       MaxLines="1"
+                                                       VerticalOptions="Center"/>
+                                            </Frame>
+                                        </ContentView>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
                         </StackLayout>
-                        <StackLayout HorizontalOptions="FillAndExpand">
-                            <Label Text="avg score"
-                                HorizontalOptions="CenterAndExpand"
-                                FontFamily="Jost"/>
-                            <Label x:Name="averageScoreLabel" Text="{Binding AverageScore}" 
-                                HorizontalTextAlignment="Center"
-                                TextColor="White"
-                                FontSize="18"
-                                FontFamily="Jost"/>
-                        </StackLayout>
+
                     </StackLayout>
-    
-                    <StackLayout x:Name="info"
-                                BackgroundColor="#262524"
-                                Margin="15,10,15,0"
-                                Padding="10,5">
-    
-                        <Label Text="{Binding Origin, StringFormat='Origin: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding Id, StringFormat='ID: {0}'}" 
-                            StyleClass="info"/>
-    
-                        <BoxView StyleClass="hr"/>
-    
-                        <Label Text="{Binding StartDate, StringFormat='Start Date: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding EndDate, StringFormat='End Date: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding Season, StringFormat='Season: {0}'}" x:Name="animeSeason"
-                            StyleClass="info"/>
-                        <Label Text="{Binding Format, StringFormat='Format: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding Status, StringFormat='Status: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding Episodes, StringFormat='Episodes: {0}'}" x:Name="animeEpisodes"
-                            StyleClass="info"/>
-                        <Label Text="{Binding Duration, StringFormat='Duration: {0} mins'}" x:Name="animeDuration"
-                            StyleClass="info"/>
-    
-                        <BoxView StyleClass="hr" x:Name="mangaDiv"/>
-
-                        <Label Text="{Binding Chapters, StringFormat='Chapters: {0}'}"  x:Name="mangaChapter"
-                            StyleClass="info"/>
-                        <Label Text="{Binding Volumes, StringFormat='Volumes: {0}'}"  x:Name="mangaVolumes"
-                            StyleClass="info"/>
-                        
-                        <BoxView StyleClass="hr"/>
-    
-                        <Label Text="{Binding TitleRomaji, StringFormat='Title Romaji: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding TitleEnglish, StringFormat='Title English: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding TitleNative, StringFormat='Title Native: {0}'}" 
-                            StyleClass="info"/>
-    
-                    </StackLayout>
-
-                    <StackLayout x:Name="characterInfo" IsVisible="false"
-                                BackgroundColor="#262524"
-                                Margin="15,10,15,0"
-                                Padding="10,5">
-    
-                        <Label Text="{Binding Id, StringFormat='ID: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding Age, StringFormat='Age: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding Gender, StringFormat='Gender: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding DateOfBirth, StringFormat='Birthday: {0}'}" 
-                            StyleClass="info"/>
-                        <Label Text="{Binding BloodType, StringFormat='Blood Type: {0}'}" 
-                            StyleClass="info"/>
-    
-                    </StackLayout>
-
-
-                    <!-- genres -->
-                    <StackLayout Margin="15,10,15,0" Padding="0">
-                        <FlexLayout Direction="Row"
-                                    AlignItems="Start"
-                                    JustifyContent="Start"
-                                    Wrap="Wrap"
-                                    BindableLayout.ItemsSource="{Binding Tags}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="models:TagItem">
-                                    <ContentView Padding="0,0,15,15" FlexLayout.Shrink="0">
-                                        <Frame BackgroundColor="#262524"
-                                               Padding="20,10"
-                                               HasShadow="False">
-                                            <Frame.Triggers>
-                                                <DataTrigger TargetType="Frame"
-                                                             Binding="{Binding IsGenre}"
-                                                             Value="True">
-                                                    <Setter Property="BackgroundColor" Value="#3c3836"/>
-                                                </DataTrigger>
-                                            </Frame.Triggers>
-                                            <Label Text="{Binding Text}" StyleClass="info"
-                                                   LineBreakMode="NoWrap"
-                                                   MaxLines="1"
-                                                   VerticalOptions="Center"/>
-                                        </Frame>
-                                    </ContentView>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </FlexLayout>
-                    </StackLayout>
-
-                </StackLayout>
-    
-            </ScrollView>
-    
-            <!--
-            <RefreshView x:Name="refreshView"
-                IsRefreshing="{Binding IsRefreshing}"
-                        Command="{Binding RefreshCommand}">
-            </RefreshView>
-            -->
-            
+        
+                </ScrollView>
+                
+                
+                
+                <!-- floating action button -->
+                <Button Text="＋" BackgroundColor="{Binding CoverImageColor}"
+                        FontSize="30"
+                        FontFamily="Jost"
+                        FontAttributes="Bold"
+                        CornerRadius="100"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        AbsoluteLayout.LayoutBounds="0.9,0.93,70,70"
+                        Clicked="Button_Clicked"/>
+                
+                
+            </AbsoluteLayout>
             
     
         </StackLayout>
