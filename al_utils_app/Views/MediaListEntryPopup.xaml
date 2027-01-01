@@ -33,8 +33,21 @@
         Background="#3c3836"
         VerticalOptions="Center" 
         HorizontalOptions="Center">
-        <Label x:Name="heading" Text="Edit Library Entry" 
-               FontSize="25" FontAttributes="Bold" FontFamily="Jost"/>
+
+        <Label x:Name="heading"
+               Text="Edit Library Entry"
+               FontSize="25"
+               FontAttributes="Bold"
+               FontFamily="Jost">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label"
+                             Binding="{Binding InLibrary}"
+                             Value="False">
+                    <Setter Property="Text" Value="Add to Library"/>
+                </DataTrigger>
+
+            </Label.Triggers>
+        </Label>
 
         <Label Text="Status: " StyleClass="header"/>
         <Picker ItemsSource="{Binding Statuses}" 

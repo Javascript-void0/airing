@@ -29,8 +29,6 @@ namespace al_utils_app.Views
             viewModel = new MediaPageViewModel(mediaId);
             BindingContext = viewModel;
 
-            mediaListEntryPopup = new MediaListEntryPopup(viewModel);
-
             backIcon.Source = ImageSource.FromResource("al_utils_app.Images.arrow-left.png");
             menuIcon.Source = ImageSource.FromResource("al_utils_app.Images.menu.png");
 
@@ -59,6 +57,8 @@ namespace al_utils_app.Views
                     viewModel.FillData(type);
                     break;
             }
+
+            mediaListEntryPopup = new MediaListEntryPopup(viewModel);
         }
         private async void backIcon_Clicked(object sender, EventArgs e)
         {

@@ -392,6 +392,7 @@ namespace al_utils_app.ViewModels
                 SelectedScore = Score;
                 SelectedListStatus = ListStatus;
                 MediaListEntryId = details.MediaListEntry.Id;
+                InLibrary = true;
             }
         }
 
@@ -724,6 +725,22 @@ namespace al_utils_app.ViewModels
             {
                 bloodType = value;
                 OnPropertyChanged(nameof(BloodType));
+            }
+        }
+
+
+
+
+
+
+        private bool inLibrary = false;
+        public bool InLibrary
+        {
+            get { return inLibrary; }
+            set
+            {
+                inLibrary = value;
+                OnPropertyChanged(nameof(InLibrary));
             }
         }
 

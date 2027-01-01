@@ -17,16 +17,11 @@ namespace al_utils_app.Views
     public partial class MediaListEntryPopup : Rg.Plugins.Popup.Pages.PopupPage
     {
         MediaPageViewModel viewModel;
-        bool inLibrary;
         public MediaListEntryPopup(MediaPageViewModel viewModel)
         {
             InitializeComponent();
             this.viewModel = viewModel;
             BindingContext = viewModel;
-
-            inLibrary = viewModel.MediaListEntryId == 0;
-            if (!inLibrary)
-                heading.Text = "Add to Library";
 
             // initialize status to be current for entries not in library
             if (viewModel.SelectedListStatus == null)
@@ -79,6 +74,7 @@ namespace al_utils_app.Views
 
             // update main menu
             await App.mainPageViewModel.LoadData();
+            viewModel.InLibrary = true;
 
             // close menu
             await PopupNavigation.Instance.PopAsync();
@@ -100,6 +96,7 @@ namespace al_utils_app.Views
 
             // update main menu
             await App.mainPageViewModel.LoadData();
+            viewModel.InLibrary = false;
             
             // close menu
             await PopupNavigation.Instance.PopAsync();
