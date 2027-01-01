@@ -74,10 +74,10 @@ namespace al_utils_app.Views
 
             // update main menu
             await App.mainPageViewModel.LoadData();
-            viewModel.InLibrary = true;
 
             // close menu
             await PopupNavigation.Instance.PopAsync();
+            viewModel.InLibrary = true;
         }
 
         private async void deleteButton_Clicked(object sender, EventArgs e)
@@ -96,10 +96,10 @@ namespace al_utils_app.Views
 
             // update main menu
             await App.mainPageViewModel.LoadData();
-            viewModel.InLibrary = false;
             
             // close menu
             await PopupNavigation.Instance.PopAsync();
+            viewModel.InLibrary = false;
         }
     }
 }
